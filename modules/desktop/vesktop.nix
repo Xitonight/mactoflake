@@ -2,6 +2,7 @@
   flake.homeModules.vesktop = {
     programs.vesktop = {
       enable = true;
+      mutableSettings = true;
       settings = {
         appBadge = false;
         arRPC = true;
@@ -15,13 +16,16 @@
         hardwareAcceleration = true;
         discordBranch = "stable";
       };
-      vencord.settings = {
-        autoUpdate = false;
-        autoUpdateNotification = false;
-        notifyAboutUpdates = false;
-        plugins = {
-          FakeNitro = {
-            enabled = true;
+      vencord = {
+        mutableSettings = true;
+        settings = {
+          autoUpdate = true;
+          autoUpdateNotification = false;
+          notifyAboutUpdates = false;
+          plugins = {
+            FakeNitro = {
+              enabled = true;
+            };
           };
         };
       };
