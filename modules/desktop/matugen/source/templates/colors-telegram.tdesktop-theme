@@ -1,5 +1,5 @@
 // --- Window & Basic Colors ---
-windowBg: {{colors.background.default.hex | lighten: -2.5}};
+windowBg: {{colors.background.default.hex}};
 windowFg: {{colors.on_background.default.hex}};
 windowBgOver: {{colors.surface_container_low.default.hex}};
 windowBgRipple: {{colors.surface_container_high.default.hex}};
@@ -12,11 +12,11 @@ windowBgActive: {{colors.primary.default.hex}};
 windowFgActive: {{colors.on_primary.default.hex}};
 windowActiveTextFg: {{colors.primary.default.hex}};
 windowShadowFg: #0000005c;
-windowShadowFgFallback: {{colors.background.default.hex | lighten: -2.5}};
+windowShadowFgFallback: {{colors.background.default.hex}};
 shadowFg: {{colors.on_background.default.hex}}33;
 slideFadeOutBg: #0000003c;
 slideFadeOutShadowFg: #0000005c;
-imageBg: {{colors.background.default.hex | lighten: -2.5}};
+imageBg: {{colors.background.default.hex}};
 imageBgTransparent: #ffffff;
 
 // --- Buttons ---
@@ -29,7 +29,7 @@ activeButtonSecondaryFg: {{colors.on_primary.default.hex}};
 activeButtonSecondaryFgOver: {{colors.on_primary.default.hex}};
 activeLineFg: {{colors.primary.default.hex}};
 activeLineFgError: {{colors.error.default.hex}};
-lightButtonBg: {{colors.background.default.hex | lighten: -2.5}};
+lightButtonBg: {{colors.background.default.hex}};
 lightButtonBgOver: {{colors.surface_container_low.default.hex}};
 lightButtonBgRipple: {{colors.surface_container_high.default.hex}};
 lightButtonFg: {{colors.primary.default.hex}};
@@ -38,7 +38,7 @@ attentionButtonFg: {{colors.error.default.hex}};
 attentionButtonFgOver: {{colors.on_error.default.hex}};
 attentionButtonBgOver: {{colors.error.default.hex}};
 attentionButtonBgRipple: {{colors.error.default.hex}};
-outlineButtonBg: {{colors.background.default.hex | lighten: -2.5}};
+outlineButtonBg: {{colors.background.default.hex}};
 outlineButtonBgOver: {{colors.surface_container_low.default.hex}};
 outlineButtonOutlineFg: {{colors.primary.default.hex}};
 outlineButtonBgRipple: {{colors.surface_container_high.default.hex}};
@@ -74,7 +74,7 @@ tooltipFg: {{colors.on_surface.default.hex}};
 tooltipBorderFg: {{colors.primary.default.hex}};
 
 // --- Title Bar & Trays ---
-titleBg: {{colors.background.default.hex | lighten: -2.5}};
+titleBg: {{colors.background.default.hex}};
 titleShadow: #00000003;
 titleButtonFg: {{colors.on_surface_variant.default.hex}};
 titleButtonBgOver: {{colors.surface_container_low.default.hex}};
@@ -93,7 +93,7 @@ trayCounterFgMacInvert: #ffffff01;
 layerBg: #0000007f;
 cancelIconFg: {{colors.on_surface_variant.default.hex}};
 cancelIconFgOver: {{colors.on_surface.default.hex}};
-boxBg: {{colors.background.default.hex | lighten: -2.5}};
+boxBg: {{colors.background.default.hex}};
 boxTextFg: {{colors.on_background.default.hex}};
 boxTextFgGood: {{colors.primary.default.hex}};
 boxTextFgError: {{colors.error.default.hex}};
@@ -107,7 +107,7 @@ boxTitleCloseFgOver: {{colors.on_surface.default.hex}};
 membersAboutLimitFg: {{colors.error.default.hex}};
 
 // --- Contacts & Intro ---
-contactsBg: {{colors.background.default.hex | lighten: -2.5}};
+contactsBg: {{colors.background.default.hex}};
 contactsBgOver: {{colors.surface_container_low.default.hex}};
 contactsNameFg: {{colors.on_background.default.hex}};
 contactsStatusFg: {{colors.on_surface_variant.default.hex}};
@@ -115,22 +115,22 @@ contactsStatusFgOver: {{colors.on_surface_variant.default.hex}};
 contactsStatusFgOnline: {{colors.primary.default.hex}};
 photoCropFadeBg: #0000007f;
 photoCropPointFg: #ffffff7f;
-introBg: {{colors.background.default.hex | lighten: -2.5}};
+introBg: {{colors.background.default.hex}};
 introTitleFg: {{colors.on_background.default.hex}};
 introDescriptionFg: {{colors.on_surface_variant.default.hex}};
 introErrorFg: {{colors.error.default.hex}};
 introCoverTopBg: {{colors.primary.default.hex}};
-introCoverBottomBg: {{colors.background.default.hex | lighten: -2.5}};
+introCoverBottomBg: {{colors.background.default.hex}};
 introCoverIconsFg: {{colors.primary.default.hex}};
 introCoverPlaneTrace: {{colors.primary.default.hex}}69;
 introCoverPlaneInner: {{colors.primary.default.hex}};
-introCoverPlaneOuter: {{colors.background.default.hex | lighten: -2.5}};
+introCoverPlaneOuter: {{colors.background.default.hex}};
 introCoverPlaneTop: #ffffff;
 
 // --- Dialogs (Chat list) ---
 dialogsMenuIconFg: {{colors.on_surface_variant.default.hex}};
 dialogsMenuIconFgOver: {{colors.primary.default.hex}};
-dialogsBg: {{colors.background.default.hex | lighten: -2.5}};
+dialogsBg: {{colors.background.default.hex}};
 dialogsNameFg: {{colors.on_background.default.hex}};
 dialogsChatIconFg: {{colors.on_background.default.hex}};
 dialogsDateFg: {{colors.on_surface_variant.default.hex}};
@@ -175,10 +175,10 @@ dialogsUnreadFgActive: {{colors.primary_container.default.hex}};
 dialogsForwardBg: {{colors.surface_container_low.default.hex}};
 dialogsForwardFg: {{colors.on_surface.default.hex}};
 searchedBarBg: {{colors.surface_container_low.default.hex}};
-searchedBarBorder: {{colors.background.default.hex | lighten: -2.5}};
+searchedBarBorder: {{colors.background.default.hex}};
 searchedBarFg: {{colors.on_surface_variant.default.hex}};
-topBarBg: {{colors.background.default.hex | lighten: -2.5}};
-emojiPanBg: {{colors.background.default.hex | lighten: -2.5}};
+topBarBg: {{colors.background.default.hex}};
+emojiPanBg: {{colors.background.default.hex}};
 emojiPanCategories: {{colors.surface_container_low.default.hex}};
 emojiPanHeaderFg: {{colors.on_surface.default.hex}};
 emojiPanHeaderBg: {{colors.surface_container_low.default.hex}};
@@ -218,7 +218,7 @@ historyPeer4NameFg: {{colors.secondary.default.hex}};
 historyPeer4UserpicBg: {{colors.secondary.default.hex}};
 historyPeer5NameFg: {{colors.inverse_primary.default.hex}};
 historyPeer5UserpicBg: {{colors.inverse_primary.default.hex}};
-historyPeerUserpicFg: {{colors.background.default.hex | lighten: -2.5}};
+historyPeerUserpicFg: {{colors.background.default.hex}};
 
 // Messages
 msgInBg: {{colors.surface_container_high.default.hex}};
@@ -240,27 +240,27 @@ msgOutMonoFg: {{colors.on_primary.default.hex}};
 // Files & Media
 msgFileInBg: {{colors.primary.default.hex}};
 msgFileInBgOver: {{colors.primary_fixed_dim.default.hex}};
-msgFileOutBg: {{colors.background.default.hex | lighten: -2.5}};
+msgFileOutBg: {{colors.background.default.hex}};
 historyFileInRadialFg: {{colors.primary.default.hex}};
-historyFileOutRadialFg: {{colors.background.default.hex | lighten: -2.5}};
+historyFileOutRadialFg: {{colors.background.default.hex}};
 msgWaveformInActive: {{colors.primary.default.hex}};
 msgWaveformInInactive: {{colors.surface_container_highest.default.hex}};
 msgWaveformOutActive: {{colors.on_primary.default.hex}};
 msgWaveformOutInactive: {{colors.on_primary.default.hex}}80;
 
 // --- Compose Area ---
-historyComposeAreaBg: {{colors.background.default.hex | lighten: -2.5}};
+historyComposeAreaBg: {{colors.background.default.hex}};
 historyComposeAreaFg: {{colors.on_background.default.hex}};
 historyComposeIconFg: {{colors.on_surface_variant.default.hex}};
 historyComposeIconFgOver: {{colors.primary.default.hex}};
 historySendIconFg: {{colors.primary.default.hex}};
 historySendIconFgOver: {{colors.primary_fixed_dim.default.hex}};
-historyReplyBg: {{colors.background.default.hex | lighten: -2.5}};
+historyReplyBg: {{colors.background.default.hex}};
 historyReplyIconFg: {{colors.primary.default.hex}};
 historyReplyCancelFg: {{colors.on_surface_variant.default.hex}};
 
 // --- SideBar (Main Menu) ---
-sideBarBg: {{colors.background.default.hex | lighten: -2.5}};
+sideBarBg: {{colors.background.default.hex}};
 sideBarBgActive: {{colors.surface_container_high.default.hex}};
 sideBarBgRipple: {{colors.primary.default.hex}}33;
 sideBarTextFgActive: {{colors.primary.default.hex}};
@@ -269,8 +269,8 @@ sideBarTextFg: {{colors.on_surface_variant.default.hex}};
 sideBarIconFg: {{colors.on_surface_variant.default.hex}};
 
 // --- Media View ---
-mediaviewBg: {{colors.background.default.hex | lighten: -2.5}}eb;
-mediaviewFileBg: {{colors.background.default.hex | lighten: -2.5}};
+mediaviewBg: {{colors.background.default.hex}}eb;
+mediaviewFileBg: {{colors.background.default.hex}};
 mediaviewFileNameFg: {{colors.on_background.default.hex}};
 mediaviewMenuBg: {{colors.surface_container.default.hex}};
 mediaviewMenuFg: #ffffff;

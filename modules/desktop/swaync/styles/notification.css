@@ -7,12 +7,12 @@
 }
 
 .floating-notifications.background .notification-row .notification-background {
-  background: alpha(@bg, 0.55);
-  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.6);
+  background: @bg-alt;
   border: 1px solid @border;
-  border-radius: 24px;
+  border-radius: 28px;
   margin: 16px;
   padding: 0;
+  box-shadow: 0 4px 12px alpha(@shadow, 0.35);
 }
 
 .floating-notifications.background
@@ -103,7 +103,7 @@
   .close-button {
   margin: 6px;
   padding: 2px;
-  border-radius: 6px;
+  border-radius: 4px;
   background-color: transparent;
   border: 1px solid transparent;
 }

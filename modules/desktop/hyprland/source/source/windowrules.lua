@@ -1,9 +1,6 @@
 -- Float
 hl.window_rule({ match = { class = "Bitwarden" }, float = true })
 
--- Opacity
-hl.window_rule({ match = { class = "mpv" }, opaque = true })
-
 -- Center floating (not xwayland popups)
 hl.window_rule({ match = { xwayland = false, float = true }, center = true })
 
@@ -91,23 +88,6 @@ hl.layer_rule({
 	match = { namespace = "wlr_which_key" },
 	no_anim = true,
 })
-hl.layer_rule({
-	match = { namespace = "swaync-control-center" },
-	blur = true,
-	ignore_alpha = 0.5,
-})
-hl.layer_rule({
-	match = { namespace = "swaync-notification-window" },
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-	match = { namespace = "vicinae" },
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
 -- Useful rules
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({

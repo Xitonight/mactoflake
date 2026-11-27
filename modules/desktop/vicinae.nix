@@ -28,6 +28,11 @@
             light.name = "matugen";
             dark.name = "matugen";
           };
+          launcher_window = {
+            material = "none";
+            opacity = 1.0;
+            rounding = 28;
+          };
           providers = {
             "@sovereign/awww-switcher".preferences = {
               wallpaperPath = "${config.xdg.userDirs.pictures}/papers";

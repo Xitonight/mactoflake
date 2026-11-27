@@ -1,6 +1,6 @@
 local colors = {
 	wallpaper = "{{image}}",
-	background = "{{colors.background.default.hex | lighten: -2.5}}",
+	background = "{{colors.background.default.hex}}",
 	foreground = "{{colors.on_background.default.hex}}",
 	color0 = "{{colors.surface_bright.default.hex}}",
 	color1 = "{{colors.primary.default.hex | lighten: -12.5}}",
@@ -23,6 +23,7 @@ local colors = {
 	tertiary = "{{colors.tertiary.default.hex}}",
 	surface = "{{colors.surface.default.hex}}",
 	surface_bright = "{{colors.surface_bright.default.hex}}",
-	error = "{{colors.error.default.hex | lighten: -20.0}}",
+	outline_variant = "{{colors.outline_variant.default.hex}}",
+	error = "{{colors.error.default.hex}}",
 }
 return colors

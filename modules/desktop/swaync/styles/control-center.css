@@ -9,11 +9,10 @@
   margin: 18px;
   padding: 32px;
 
-  background-color: alpha(@bg, 0.6);
+  background-color: @bg;
   border: 1px solid @border;
-  border-radius: 24px;
-
-  box-shadow: 0 0 10px 0 @shadow;
+  border-radius: 28px;
+  box-shadow: 0 8px 24px alpha(@shadow, 0.35);
 }
 
 .control-center .notification-row .notification-background,
@@ -90,7 +89,7 @@
 
 .control-center .notification-row .notification-background .close-button {
   background: transparent;
-  border-radius: 6px;
+  border-radius: 4px;
   color: @fg;
   margin: 0px;
   padding: 4px;
@@ -109,7 +108,7 @@
 
 progress,
 trough {
-  border-radius: 12px;
+  border-radius: 9999px;
 }
 
 trough {
@@ -140,7 +139,7 @@ progressbar > progress {
   background: transparent;
   color: @fg;
   margin: 4px;
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 4px;
 }
 
@@ -159,7 +158,7 @@ progressbar > progress {
 
 .widget-title button {
   background: @bg-alt;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 4px 16px;
 }
 
@@ -181,7 +180,7 @@ progressbar > progress {
 .widget-dnd > switch {
   background: @bg-alt;
   font-size: initial;
-  border-radius: 8px;
+  border-radius: 9999px;
   box-shadow: none;
   padding: 2px;
 }
@@ -200,7 +199,7 @@ progressbar > progress {
 
 .widget-dnd > switch slider {
   background: @fg-muted;
-  border-radius: 6px;
+  border-radius: 9999px;
 }
 
 /* Control center list */

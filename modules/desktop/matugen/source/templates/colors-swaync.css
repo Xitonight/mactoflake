@@ -1,4 +1,4 @@
-@define-color bg {{colors.background.default.hex | lighten: -2.5}};
+@define-color bg {{colors.background.default.hex}};
 @define-color bg-alt {{colors.surface_container.default.hex}};
 @define-color hover {{colors.surface_container_high.default.hex}};
 @define-color selected {{colors.primary_container.default.hex}};

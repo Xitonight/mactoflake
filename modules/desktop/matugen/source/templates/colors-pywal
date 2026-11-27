@@ -1,4 +1,4 @@
-{{colors.background.default.hex | lighten: 0.0}}
+{{colors.background.default.hex}}
 {{colors.surface_variant.default.hex}}
 {{colors.red.default.hex}}
 {{colors.red.default.hex | lighten: 5.0}}

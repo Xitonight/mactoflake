@@ -1,7 +1,7 @@
 set notification-error-bg       "{{colors.error.default.hex}}"
 set notification-error-fg       "{{colors.on_error.default.hex}}"
-set notification-warning-bg     "#ffb86c"
-set notification-warning-fg     "#44475a"
+set notification-warning-bg     "{{colors.tertiary.default.hex}}"
+set notification-warning-fg     "{{colors.on_tertiary.default.hex}}"
 set notification-bg             "{{colors.surface_container_low.default.hex}}"
 set notification-fg             "{{colors.on_surface_variant.default.hex}}"
 
@@ -23,8 +23,8 @@ set statusbar-bg                "{{colors.surface_container_low.default.hex}}"
 set statusbar-fg                "{{colors.on_surface_variant.default.hex}}"
 
 set highlight-fg                rgba({{colors.on_surface.default.red}},{{colors.on_surface.default.green}},{{colors.on_surface.default.blue}},1.0)
-set highlight-active-color      rgba({{colors.error.default.red}},{{colors.tertiary.default.green}},{{colors.tertiary.default.blue}},0.5)
-set highlight-color             rgba({{colors.tertiary.default.red}},{{colors.error.default.green}},{{colors.error.default.blue}},0.5)
+set highlight-active-color      rgba({{colors.error.default.red}},{{colors.error.default.green}},{{colors.error.default.blue}},0.5)
+set highlight-color             rgba({{colors.tertiary.default.red}},{{colors.tertiary.default.green}},{{colors.tertiary.default.blue}},0.5)
 
 set default-bg                  "{{colors.background.default.hex}}"
 set default-fg                  "{{colors.on_surface_variant.default.hex}}"

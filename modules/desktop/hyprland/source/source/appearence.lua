@@ -14,37 +14,26 @@ hl.config({
 	},
 	general = {
 		col = {
-			active_border = c.surface,
-			inactive_border = c.background,
+			active_border = c.primary,
+			inactive_border = c.outline_variant,
 		},
-		border_size = 2,
+		border_size = 3,
 		layout = "dwindle",
 		gaps_in = 4,
 		gaps_out = 16,
 	},
 	decoration = {
-		active_opacity = 0.85,
-		inactive_opacity = 0.85,
+		blur = {
+			enabled = false,
+		},
 
 		dim_strength = 0.05,
 		dim_inactive = true,
 		dim_special = 0.3,
 
-		blur = {
-			enabled = true,
-      popups = true,
-			size = 6,
-			passes = 3,
-			new_optimizations = true,
-			contrast = 1,
-			brightness = 1,
-		},
-		rounding = 20,
+		rounding = 16,
 		shadow = {
-			enabled = true,
-			range = 16,
-			render_power = 2,
-			color = "rgba(0, 0, 0, 1)",
+			enabled = false,
 		},
 	},
 })
