@@ -3,11 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # TODO: unpin once upstream fixes nix packaging (chronically stale
-    # nix/hashes.json + bun 1.4.2 in their nixpkgs pin breaks the compiled
-    # binary); the node_modules hash override in modules/dev/opencode/default.nix
-    # is rev-specific and must be recomputed if this pin moves
-    opencode.url = "github:anomalyco/opencode/12a661ea40cd5863b271a89bb06b8a3ddb7ab5a0";
+    # TODO: unpin once upstream fixes nix packaging (nix/hashes.json is
+    # chronically stale — the hash bot lags dev merges, upstream #59882); the
+    # node_modules hash override in modules/dev/opencode/default.nix is
+    # rev-specific and must be recomputed if this pin moves; bun override no
+    # longer needed, their nixpkgs pin ships 1.4.4 like official releases
+    opencode.url = "github:anomalyco/opencode/31a291bd03a554f1dd9c74009b5d4c0b7a8ae281";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
     minegrub-theme.url = "github:Lxtharia/minegrub-theme";
