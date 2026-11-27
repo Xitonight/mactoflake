@@ -51,6 +51,10 @@ output_path = "~/.cache/wal/base46-light.lua"
 input_path = "~/.config/matugen/templates/colors-pywal"
 output_path = "~/.cache/wal/colors"
 
+[templates.wal]
+input_path = "~/.config/matugen/templates/wal"
+output_path = "~/.cache/wal/wal"
+
 [templates.zathura]
 input_path = "~/.config/matugen/templates/colors-zathura"
 output_path = "~/.config/zathura/colors.zathurarc"
@@ -84,6 +88,7 @@ pre_hook = "mkdir -p ~/.config/walker/themes/matugen"
 input_path = "~/.config/matugen/templates/colors-telegram.tdesktop-theme"
 output_path = "~/.cache/telegram/colors.tdesktop-theme"
 pre_hook = "mkdir -p ~/.cache/telegram"
+post_hook = "tgtheme -q -i \"{{image}}\""
 
 [templates.vicinae]
 input_path = "~/.config/matugen/templates/colors-vicinae.toml"
