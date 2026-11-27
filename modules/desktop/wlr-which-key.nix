@@ -104,6 +104,11 @@
           desc = "Apps";
           submenu = [
             {
+              key = "c";
+              desc = "Color picker";
+              cmd = "hyprpicker | wl-copy -n";
+            }
+            {
               key = "t";
               desc = "Floating terminal";
               cmd = "RAW_TERM=1 kitty --class kitty-floating";
