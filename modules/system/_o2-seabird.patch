@@ -1,0 +1,20 @@
+--- a/drivers/mmc/host/sdhci-pci-o2micro.c
++++ b/drivers/mmc/host/sdhci-pci-o2micro.c
+@@ -781,6 +781,7 @@
+ 			slot->host->mmc_host_ops.get_cd = sdhci_o2_get_cd;
+ 			host->mmc->caps2 |= MMC_CAP2_NO_SDIO;
+ 			host->quirks2 |= SDHCI_QUIRK2_PRESET_VALUE_BROKEN;
++			host->quirks2 |= SDHCI_QUIRK2_NO_1_8_V;
+ 		}
+ 
+ 		if (chip->pdev->device != PCI_DEVICE_ID_O2_FUJIN2)
+@@ -1088,7 +1089,8 @@
+ 
+ const struct sdhci_pci_fixes sdhci_o2 = {
+ 	.probe = sdhci_pci_o2_probe,
+-	.quirks = SDHCI_QUIRK_NO_ENDATTR_IN_NOPDESC,
++	.quirks = SDHCI_QUIRK_NO_ENDATTR_IN_NOPDESC |
++		  SDHCI_QUIRK_BROKEN_CARD_DETECTION,
+ 	.quirks2 = SDHCI_QUIRK2_CLEAR_TRANSFERMODE_REG_BEFORE_CMD,
+ 	.probe_slot = sdhci_pci_o2_probe_slot,
+ #ifdef CONFIG_PM_SLEEP

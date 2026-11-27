@@ -35,7 +35,6 @@
           shell.multiplexer = "tmux";
           input.kanata.enable = true;
           power.enable = true;
-          sdhci.enable = true;
           printing = {
             enable = true;
             openFirewall = false;

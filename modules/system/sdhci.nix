@@ -27,6 +27,12 @@
             "sdhci_pci"
           ];
           kernelParams = lib.mkIf cfg.disableAspm [ "pcie_aspm=off" ];
+          kernelPatches = [
+            {
+              name = "sdhci-o2-seabird-broken-cd-no-uhs";
+              patch = ./_o2-seabird.patch;
+            }
+          ];
         };
 
         services.tlp.settings = lib.mkIf config.services.tlp.enable {
