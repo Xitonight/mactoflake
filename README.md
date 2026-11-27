@@ -34,8 +34,7 @@ This is a **declarative NixOS configuration** managed as a flake, with [Home Man
 - [Cachix](#cachix)
 - [Secrets: sops-nix 🔐](#secrets-sops-nix-)
 - [mactoncino: the self-hosted server](#mactoncino-the-self-hosted-server)
-- [Development: pre-commit hooks](#development-pre-commit-hooks)
-- [Development: devenv](#development-devenv)
+- [Development: devenv & hooks](#development-devenv--hooks)
 - [Keyboard-first philosophy](#keyboard-first-philosophy)
 - [Credits](#credits)
 
@@ -413,25 +412,19 @@ Windows Terminal can't redefine terminal colors 16+, so these hosts pass `limite
 
 ---
 
-## Development: pre-commit hooks
+## Development: devenv & hooks
 
-Linting and formatting run as git hooks via [**pre-commit-hooks.nix**](https://github.com/cachix/pre-commit-hooks.nix) ([`modules/dev/pre-commit.nix`](modules/dev/pre-commit.nix)): `statix` (linter) and `nixfmt` (formatter), both taken from the flake's nixpkgs.
+[**devenv**](https://devenv.sh/) is used to manage the development environment and git hooks for this repo ([`devenv.nix`](devenv.nix)). It provides `statix` (linter) and `nixfmt` (formatter) as pre-commit hooks.
 
-After a fresh clone, install the hook once:
+After a fresh clone, simply enter the shell once:
 
 ```bash
-nix run .#pre-commit-install
+devenv shell
 ```
 
-From then on every `git commit` runs the hooks; `nix run .#pre-commit -- run --all-files` runs them manually.
+This automatically installs the git hooks. From then on, every `git commit` runs the checks. You can also run them manually with `devenv test`.
 
----
-
-## Development: devenv
-
-[**devenv**](https://devenv.sh/) is wired up ([`modules/dev/devenv.nix`](modules/dev/devenv.nix)) and is the recommended way to handle per-project development environments in *other* Nix projects. This flake doesn't use devenv itself — it manages its own git hooks via [pre-commit-hooks.nix](#development-pre-commit-hooks) instead.
-
-📖 I won't write a guide here — head to the official wiki: **[devenv.sh](https://devenv.sh/)**.
+📖 For more details on using devenv, head to the official wiki: **[devenv.sh](https://devenv.sh/)**.
 
 ---
 
