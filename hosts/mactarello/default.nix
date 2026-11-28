@@ -61,6 +61,7 @@
           printing = {
             enable = true;
             openFirewall = false;
+            lanListen = true;
           };
 
           containers = {

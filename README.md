@@ -156,6 +156,7 @@ Almost all system modules in [`modules/system/`](modules/system/) are imported *
 | `mactoflake.containers.rootless` | bool | `true` | Run Docker rootless instead of rooted. |
 | `mactoflake.printing.enable` | bool | `false` | CUPS printing server (driverless/IPP Everywhere) with Avahi/mDNS discovery. |
 | `mactoflake.printing.openFirewall` | bool | `false` | Exposes CUPS (`:631`) on the LAN instead of tailnet-only. |
+| `mactoflake.printing.lanListen` | bool | `false` | Listen on all interfaces for LAN-wide printing; off = loopback only, which keeps `http://localhost:631` working (cupsd 2.4.19 rejects `Host: localhost` from IPv4 clients on the wildcard listener). |
 | `mactoflake.proxy.enable` | bool | `false` | Caddy reverse proxy with automatic Let's Encrypt HTTPS on `:80`/`:443`. |
 | `mactoflake.proxy.domain` | string | — | Base domain; each vhost is served at `<name>.<domain>`. |
 | `mactoflake.proxy.vhosts` | attrs of `{ port, prefix }` | `{}` | Subdomains proxied to `127.0.0.1:<port>`; `prefix` rewrites paths for subpath-serving backends (Navidrome, Paperless). |
