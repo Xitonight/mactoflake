@@ -1,15 +1,3 @@
-local function focus_workspace(n)
-	local specialws = hl.get_active_special_workspace()
-	if specialws then
-		hl.dispatch(hl.dsp.workspace.toggle_special())
-	end
-	hl.dispatch(hl.dsp.focus({ workspace = tostring(n) }))
-end
-
--- Logging
-hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd([[hyprctl clients > ~/.cache/clients.txt && notify-send -t 1500 "Clients dumped"]]))
-hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd([[hyprctl layers > ~/.cache/layers.txt && notify-send -t 1500 "Layers dumped"]]))
-
 -- Window management
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + M", hl.dsp.window.float({ action = "toggle" }))
@@ -19,6 +7,14 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Workspaces
+local function focus_workspace(n)
+	local specialws = hl.get_active_special_workspace()
+	if specialws then
+		hl.dispatch(hl.dsp.workspace.toggle_special())
+	end
+	hl.dispatch(hl.dsp.focus({ workspace = tostring(n) }))
+end
+
 for i = 1, 10 do
 	local n = i == 10 and 0 or i
 	hl.bind("SUPER + " .. n, function()
@@ -112,12 +108,6 @@ hl.bind("SUPER + CTRL + h", hl.dsp.window.resize({ x = -50, y = 0, relative = tr
 hl.bind("SUPER + CTRL + j", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
 hl.bind("SUPER + CTRL + k", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
 
--- Move floating window
-hl.bind("SUPER + ALT + H", hl.dsp.window.move({ x = -50, y = 0 }), { release = true })
-hl.bind("SUPER + ALT + J", hl.dsp.window.move({ x = 0, y = -50 }), { release = true })
-hl.bind("SUPER + ALT + K", hl.dsp.window.move({ x = 0, y = 50 }), { release = true })
-hl.bind("SUPER + ALT + L", hl.dsp.window.move({ x = 50, y = 0 }), { release = true })
-
 -- Fullscreen
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind("SUPER + ALT + F", hl.dsp.window.fullscreen({ action = "toggle" }))
@@ -129,11 +119,18 @@ hl.bind("SUPER + SHIFT + ALT + T", hl.dsp.window.move({ workspace = "special" })
 
 -- Applications
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("kitty yazi"))
+hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty --class kitty-floating yazi"))
 hl.bind("SUPER + ALT + Return", hl.dsp.exec_cmd("RAW_TERM=1 kitty --class kitty-floating"))
 hl.bind("SUPER + ALT + Escape", hl.dsp.exec_cmd("kitty --class kitty-btop btop"))
 hl.bind("SUPER + ALT + V", hl.dsp.exec_cmd("kitty --class kitty-wiremix wiremix"))
 hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("kitty --class kitty-nmtui --override window_padding_width=0 nmtui"))
-hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd([[hyprctl switchxkblayout current next && sleep 0.1 && notify-send -t 1500 -h string:x-canonical-private-synchronous:layout "Layout: $(hyprctl -j devices | jq -r '.keyboards[] | select(.main) | .active_keymap')"]]))
+hl.bind(
+	"SUPER + ALT + K",
+	hl.dsp.exec_cmd(
+		[[hyprctl switchxkblayout current next && sleep 0.1 && notify-send -t 1500 -h string:x-canonical-private-synchronous:layout "Layout: $(hyprctl -j devices | jq -r '.keyboards[] | select(.main) | .active_keymap')"]]
+	)
+)
 
 -- Vicinae
 hl.bind("SUPER + D", hl.dsp.exec_cmd("vicinae toggle"))
@@ -175,13 +172,23 @@ local function volume_notify()
 	return [[v="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"; p="$(echo "$v" | awk '{print int($2*100)}')"; echo "$v" | grep -q MUTED && notify-send -t 900 -h string:x-canonical-private-synchronous:volume "Muted" || notify-send -t 900 -h string:x-canonical-private-synchronous:volume -h int:value:"$p" "Volume ${p}%"]]
 end
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+; " .. volume_notify()), { repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-; " .. volume_notify()), { repeating = true })
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+; " .. volume_notify()),
+	{ repeating = true }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-; " .. volume_notify()),
+	{ repeating = true }
+)
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; " .. volume_notify()))
 
 -- Screenshots
 local function shot(args)
-	return [[mkdir -p ~/.cache/hyprshot && hyprshot ]] .. args .. [[ --clipboard-only -s && wl-paste --type image/png > ~/.cache/hyprshot/last.png && notify-send -t 5000 -a Hyprshot -i ~/.cache/hyprshot/last.png "Screenshot" "Copied to clipboard"]]
+	return [[mkdir -p ~/.cache/hyprshot && hyprshot ]]
+		.. args
+		.. [[ --clipboard-only -s && wl-paste --type image/png > ~/.cache/hyprshot/last.png && notify-send -t 5000 -a Hyprshot -i ~/.cache/hyprshot/last.png "Screenshot" "Copied to clipboard"]]
 end
 
 hl.bind("SUPER + P", hl.dsp.exec_cmd(shot("-m output -m active")))
@@ -194,4 +201,8 @@ local function brightness_notify()
 end
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+; " .. brightness_notify()), { repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-; " .. brightness_notify()), { repeating = true })
+hl.bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd("brightnessctl set 5%-; " .. brightness_notify()),
+	{ repeating = true }
+)
