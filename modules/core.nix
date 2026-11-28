@@ -17,6 +17,7 @@
       self.nixosModules.greetd
       self.nixosModules.hyprland
       self.nixosModules.kanata
+      self.nixosModules.mtp
       self.nixosModules.onepassword
       self.nixosModules.openvpn
       self.nixosModules.packages
