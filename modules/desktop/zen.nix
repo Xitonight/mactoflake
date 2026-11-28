@@ -149,7 +149,7 @@
               pins = {
                 "AulaWeb" = {
                   id = "28a03b59-e235-4b1b-9dac-e484d7d9d510";
-                  url = "https://2025.aulaweb.unige.it/my/";
+                  url = "https://2026.aulaweb.unige.it/my/";
                 };
                 "Gemini" = {
                   id = "4df0c698-8616-4b1e-bd18-d5422cb4630a";
