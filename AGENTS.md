@@ -97,7 +97,7 @@ Each file sets `flake.nixosModules.<name>` and is auto-imported by import-tree. 
 | `fonts.nix` | CaskaydiaCove Nerd Font, Poppins, Noto Emoji, Font Awesome + fontconfig |
 | `hyprland.nix` → `modules/desktop/hyprland/` | **Merged feature:** `mactoflake.hyprland.monitors` option + `programs.hyprland` (withUWSM, xwayland, upstream); xdg portal; polkit; gnome-keyring — AND the home side (session vars, lua symlinks). See merged features below. |
 | `git.nix` → `modules/dev/git.nix` | **Merged feature:** `mactoflake.git.signingKey` option (NixOS) + `programs.git`/`delta` (home, signs via 1Password SSH agent). |
-| `mtp.nix` → `modules/desktop/mtp/` | **Merged feature:** MTP (Android) file transfer — `services.gvfs` (MTP backend, libmtp udev rules, udisks2, `GIO_EXTRA_MODULES`), `glib.bin` (gio CLI), upstream tmpfiles exclusion for the fuse mount, and a `gvfsd-fuse` user service on `graphical-session.target` exposing every gvfs mount as a plain dir under `$XDG_RUNTIME_DIR/gvfs/` (browsable by yazi/ls/cp — `mtp:*` entries). Home side (only when `osConfig.services.gvfs.enable`): `mtp` shell script (list/mount/umount/path around `gio mount -li`, prints the fuse path) + yazi `mtp` plugin (in `modules/desktop/mtp/plugin/`) with `M` = mount+jump, `M u` = unmount. simple-mtpfs/jmtpfs/mtpfs/fuse2 are all removed from nixpkgs, so gvfs is the maintained path. Import: `core` (system) + `homeImports` (home). |
+| `mtp.nix` → `modules/desktop/mtp/` | **Merged feature:** MTP (Android) file transfer using `android-file-transfer` (`aft-mtp-mount`). System side: `environment.systemPackages` and `services.udev.packages = [ pkgs.libmtp.out ]` (uaccess). Home side: `mtp` shell script (mount/umount handling `$XDG_RUNTIME_DIR/mtp`) + yazi `mtp` plugin (in `modules/desktop/mtp/plugin/`) with `M` = mount+jump, `M u` = unmount. Import: `core` (system) + `homeImports` (home). |
 | `audio.nix` | PipeWire full stack (alsa, pulse, jack, wireplumber) + rtkit |
 | `bluetooth.nix` | `hardware.bluetooth` (bluez, fast-connect) + `bluetui` |
 | `kanata.nix` | `mactoflake.input.kanata` option; uinput/input groups; ships `kanata.kbd` |
@@ -141,7 +141,7 @@ Each file sets `flake.homeModules.<name>` and is auto-imported by import-tree. T
 | `lazygit.nix` | `programs.lazygit` | Terminal UI for git |
 | `matugen/` | matugen integration | Material You color generation |
 | `mpv.nix` | `programs.mpv` | Media player config |
-| `mtp/` → `modules/desktop/mtp/` | **Merged with system** (see nixos table) | `mtp` helper script (`home.packages`) + `programs.yazi` mtp plugin/keymap; active only on hosts where `services.gvfs.enable` |
+| `mtp/` → `modules/desktop/mtp/` | **Merged with system** (see nixos table) | `mtp` helper script (`home.packages`) + `programs.yazi` mtp plugin/keymap |
 | `oh-my-posh.nix` | `programs.oh-my-posh` | Cross-shell prompt theme; `limitedColors` swaps extended color indices for named colors (WSL/Windows Terminal) |
 | `opencode/` | `programs.opencode` | opencode (this tool) settings + tui keybinds |
 | `pay-respects.nix` | pay-respects | `cd` replacement with smart suggestions |

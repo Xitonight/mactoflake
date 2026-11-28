@@ -63,7 +63,7 @@ M.entry = function(_, job)
 		end
 		notify("unmounted", "info")
 		-- jump out of the now-dead mount point
-		if current_cwd():find("/gvfs/mtp:", 1, true) then
+		if current_cwd():find("/mtp/?$") then
 			local fallback = get_prev_cwd() or os.getenv("HOME") or "~"
 			ya.mgr_emit("cd", { fallback })
 		end
