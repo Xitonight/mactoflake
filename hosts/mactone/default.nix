@@ -18,6 +18,7 @@
     modules = [
       ./hardware-configuration.nix
       self.nixosModules.core
+      self.nixosModules.printing
       self.nixosModules.home-manager
       self.nixosModules.nvidia
       {
@@ -33,6 +34,11 @@
           input.kanata.enable = true;
           ssh.agent = "rbw";
           shell.multiplexer = "tmux";
+          printing = {
+            enable = true;
+            openFirewall = false;
+            lanListen = false;
+          };
 
           boot = {
             loader = "grub";
