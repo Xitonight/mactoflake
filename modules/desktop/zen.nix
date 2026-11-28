@@ -148,7 +148,7 @@
               container = 2;
               pins = {
                 "AulaWeb" = {
-                  id = "28a03b59-e235-4b1b-9dac-e484d7d9d510";
+                  id = "28a03b59-e236-4b1b-9dac-e484d7d9d510";
                   url = "https://2026.aulaweb.unige.it/my/";
                 };
                 "Gemini" = {
