@@ -101,7 +101,8 @@
             set -g detach-on-destroy off # Don't detach other clients when destroying session
 
             # Popup styling
-            set -g popup-border-style fg=brightblack
+            set -g popup-style bg=default,fg=default
+            set -g popup-border-style fg=colour7,bg=default
             set -g popup-border-lines rounded
 
             # Status bar: top, two lines, minimal right side
