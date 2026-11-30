@@ -24,6 +24,7 @@
           };
         };
         settings = {
+          escape_key_behavior = "close_window";
           theme = {
             light.name = "matugen";
             dark.name = "matugen";
@@ -37,12 +38,37 @@
             "@sovereign/awww-switcher".preferences = {
               wallpaperPath = "${config.xdg.userDirs.pictures}/papers";
               colorGenTool = "matugen";
+              gridRows = "3";
+              showImageDetails = false;
             };
             "@bl4zee1g/bitwarden".entrypoints."browse-vault".alias = "bw";
             "@knoopx/nix".entrypoints = {
               options.alias = "nx";
               home-manager-options.alias = "nxh";
             };
+            "@leiserfg/ssh" = {
+              preferences.terminal = "kitty --class kitty-floating kitten ssh ";
+              entrypoints.ssh.alias = "ssh";
+            };
+            clipboard.preferences.ignorePasswords = false;
+            core.entrypoints = {
+              inspect-local-storage.enabled = false;
+              list-extensions.enabled = false;
+              report-bug.enabled = false;
+              search-emojis.enabled = false;
+              sponsor.enabled = false;
+              store.enabled = false;
+            };
+            manage-shortcuts.entrypoints = {
+              create.enabled = false;
+              manage.enabled = false;
+            };
+            ai.enabled = false;
+            dictation.enabled = false;
+            developer.enabled = false;
+            raycast-compat.enabled = false;
+            media.enabled = false;
+            theme.enabled = false;
             files.entrypoints.search.alias = "ff";
             system.entrypoints.run.alias = "!";
             wm.entrypoints.switch-workspaces.alias = "ws";
