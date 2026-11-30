@@ -84,6 +84,7 @@
             mactone.forwardAgent = true;
             mactopad.forwardAgent = true;
             mactoncino.forwardAgent = true;
+            mactarello.forwardAgent = true;
             vm.forwardAgent = true;
           };
           settings = lib.optionalAttrs (agent != "rbw") {
