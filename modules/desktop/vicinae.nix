@@ -59,6 +59,7 @@
           (bitwarden.overrideAttrs { name = "bitwarden"; })
           (nix.overrideAttrs { name = "nix"; })
           (kde-connect.overrideAttrs { name = "kde-connect"; })
+          (ssh.overrideAttrs { name = "ssh"; })
         ];
 
       };
