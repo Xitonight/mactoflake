@@ -47,7 +47,7 @@
               home-manager-options.alias = "nxh";
             };
             "@leiserfg/ssh" = {
-              preferences.terminal = "kitty --class kitty-floating kitten ssh ";
+              preferences.terminal = "setsid -f kitty --class kitty-floating kitten ssh >/dev/null 2>&1";
               entrypoints.ssh.alias = "ssh";
             };
             clipboard.preferences.ignorePasswords = false;
