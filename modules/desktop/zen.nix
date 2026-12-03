@@ -211,10 +211,10 @@
             [
               ublock-origin
               vimium
-              bitwarden
               keepa
             ]
-            ++ lib.optionals (agent == "1password") [ onepassword-password-manager ];
+            ++ lib.optionals (agent == "1password") [ onepassword-password-manager ]
+            ++ lib.optionals (agent == "rbw") [ bitwarden ];
 
           keyboardShortcutsVersion = 20;
           keyboardShortcuts =
