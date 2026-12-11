@@ -22,9 +22,18 @@
       };
 
       config = {
-        programs.zsh.enable = true; # installs zsh system-wide (required by defaultUserShell)
-        programs.fish.enable = true; # alternative shell; zsh remains the login shell
+        programs = {
+          zsh.enable = true; # installs zsh system-wide (required by defaultUserShell)
+          fish.enable = true; # alternative shell; zsh remains the login shell
+          nano.enable = false;
+        };
+
         users.defaultUserShell = pkgs.zsh;
+
+        environment.variables = {
+          EDITOR = "nvim";
+          VISUAL = "nvim";
+        };
       };
     };
 }

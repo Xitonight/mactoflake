@@ -1,4 +1,6 @@
 hl.env("GTK_THEME", "adw-gtk3-dark")
+hl.env("EDITOR", "nvim")
+hl.env("VISUAL", "nvim")
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprctl setcursor 'Bibata-Modern-Classic' 24")
 end)
