@@ -16,6 +16,7 @@
 
     homeImports = [
       self.homeModules.base
+      self.homeModules.antigravity
       self.homeModules.bat
       self.homeModules.btop
       self.homeModules.devenv
