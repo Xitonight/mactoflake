@@ -20,6 +20,7 @@
       self.homeModules.bat
       self.homeModules.btop
       self.homeModules.devenv
+      self.homeModules.element
       self.homeModules.eza
       self.homeModules.fzf
       self.homeModules.fsh
