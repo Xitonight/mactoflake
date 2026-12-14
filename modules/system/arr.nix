@@ -1,6 +1,8 @@
 {
   flake.nixosModules.arr =
     {
+      config,
+      pkgs,
       username,
       ...
     }:
@@ -17,6 +19,16 @@
         "d /srv/media/downloads 0775 ${username} media -"
         "d /srv/media/downloads/qbittorrent 0775 qbittorrent media -"
       ];
+
+      systemd.services.qbittorrent = {
+        preStart = ''
+          ${pkgs.procps}/bin/pgrep -x qbittorrent-nox || ${pkgs.coreutils}/bin/rm -f ${config.services.qbittorrent.profileDir}/qBittorrent/config/lockfile
+        '';
+        serviceConfig = {
+          Restart = "always";
+          RestartSec = 5;
+        };
+      };
 
       services = {
         sonarr = {
