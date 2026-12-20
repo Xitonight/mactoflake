@@ -124,7 +124,7 @@ hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty --class kitty-floating yazi"))
 hl.bind("SUPER + ALT + Return", hl.dsp.exec_cmd("RAW_TERM=1 kitty --class kitty-floating"))
 hl.bind("SUPER + ALT + Escape", hl.dsp.exec_cmd("kitty --class kitty-btop btop"))
 hl.bind("SUPER + ALT + V", hl.dsp.exec_cmd("kitty --class kitty-wiremix wiremix"))
-hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("kitty --class kitty-nmtui --override window_padding_width=0 nmtui"))
+hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("kitty --class kitty-gazelle --override window_padding_width=0 gazelle"))
 hl.bind(
 	"SUPER + ALT + K",
 	hl.dsp.exec_cmd(
