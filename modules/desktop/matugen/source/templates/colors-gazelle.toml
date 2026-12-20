@@ -1,0 +1,45 @@
+# Gazelle Theme Configuration
+# Uncomment and modify these values to customize your theme
+# Colors should be in hex format (#RRGGBB) or 0xRRGGBB
+[colors.primary]
+foreground = "{{colors.on_surface.default.hex}}"
+background = "{{colors.background.default.hex}}"
+[colors.normal]
+black = "{{colors.surface_container_low.dark.hex}}"
+red = "{{colors.secondary.default.hex}}"
+green = "{{colors.green.default.hex}}"
+yellow = "{{colors.primary.default.hex}}"
+blue = "{{colors.blue.default.hex}}"
+magenta = "{{colors.magenta.default.hex}}"
+cyan = "{{colors.cyan.default.hex}}"
+white = "{{colors.outline.dark.hex}}"
+[colors.bright]
+black = "{{colors.surface_bright.dark.hex}}"
+red = "{{colors.secondary.default.hex | lighten: 5.0}}"
+green = "{{colors.green.default.hex | lighten: 5.0}}"
+yellow = "{{colors.primary.default.hex | lighten: 5.0}}"
+blue = "{{colors.blue.default.hex | lighten: 5.0}}"
+magenta = "{{colors.magenta.default.hex | lighten: 5.0}}"
+cyan = "{{colors.cyan.default.hex | lighten: 5.0}}"
+white = "{{colors.on_surface.dark.hex}}"
+
+# TUI Style Overrides
+# Uncomment and modify these values to customize borders, spacing, etc.
+# Border styles: ascii, blank, dashed, double, heavy, hidden, hkey, inner,
+#   none, outer, panel, round, solid, tall, thick, vkey, wide
+# Spacing values use Textual CSS units (e.g. "1 2" = 1 vertical, 2 horizontal)
+[styles]
+dialog_border = "round"
+dialog_width = "60"
+dialog_padding = "1 2"
+section_border = "round"
+section_margin = "1 2"
+section_padding = "0 1"
+section_title_padding = "0 1"
+info_section_height = "5"
+input_height = "3"
+button_min_width = "12"
+cursor_opacity = "30%"
+hover_opacity = "20%"
+title_text_style = "bold"
+section_title_text_style = "bold"

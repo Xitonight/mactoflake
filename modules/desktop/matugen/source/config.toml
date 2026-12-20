@@ -101,6 +101,11 @@ input_path = "~/.config/matugen/templates/colors-wlr-which-key"
 output_path = "~/.cache/wlr-which-key/colors.env"
 pre_hook = "mkdir -p ~/.cache/wlr-which-key"
 
+[templates.gazelle]
+input_path = "~/.config/matugen/templates/colors-gazelle.toml"
+output_path = "~/.config/gazelle/theme.toml"
+pre_hook = "mkdir -p ~/.config/gazelle"
+
 
 [config.custom_colors.red]
 color = "#FF0000"
