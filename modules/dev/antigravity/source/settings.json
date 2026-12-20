@@ -1,0 +1,25 @@
+{
+  "altScreenMode": "always",
+  "editorMode": "vim",
+  "model": "Gemini Helium (Medium)",
+  "notifications": true,
+  "permissions": {
+    "allow": [
+      "read_file(/nix/store)",
+      "read_file(/nix/var/nix/profiles)",
+      "read_file(/run/current-system)",
+      "read_file(/home/xitonight/.local/state/nix/profiles)"
+    ]
+  },
+  "runningLightSpeed": "fast",
+  "seasonalThemesOptIn": "winter-2026",
+  "trustedWorkspaces": [
+    "/home/xitonight/projects/active/nixpkgs",
+    "/home/xitonight/.mactoflake"
+  ],
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ]
+}
