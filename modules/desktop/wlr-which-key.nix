@@ -126,7 +126,7 @@
             {
               key = "n";
               desc = "Network";
-              cmd = "kitty --class kitty-nmtui --override window_padding_width=0 nmtui";
+              cmd = "kitty --class kitty-gazelle --override window_padding_width=0 gazelle";
             }
             {
               key = "k";
