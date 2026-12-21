@@ -10,19 +10,7 @@
     {
       programs.opencode = {
         enable = true;
-        # TODO: drop override once upstream fixes their nix packaging:
-        # nix/hashes.json is chronically stale (deps merge before the hash bot
-        # re-pins; upstream #59882); to recompute after moving the input pin:
-        # build once, read the got: hash from the mismatch error, paste it here
-        package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode.override {
-          node_modules =
-            inputs.opencode.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.callPackage
-              "${inputs.opencode}/nix/node_modules.nix"
-              {
-                rev = inputs.opencode.shortRev or "dirty";
-                hash = "sha256-1XC9ohZg6TT/e4j3j0SYBThXuaCwGrAO3tWb1n50Nx4=";
-              };
-        };
+        package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
         settings = {
           model = "zai-coding-plan/glm-5.3";
           autoupdate = false;
