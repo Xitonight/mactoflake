@@ -3,6 +3,7 @@
     { inputs, username, ... }:
     {
       nix.settings = {
+        commit-lock-file-summary = "chore(deps): update flake.lock";
         experimental-features = [
           "nix-command"
           "flakes"
