@@ -106,6 +106,12 @@ input_path = "~/.config/matugen/templates/colors-gazelle.toml"
 output_path = "~/.config/gazelle/theme.toml"
 pre_hook = "mkdir -p ~/.config/gazelle"
 
+[templates.quickshell]
+input_path = "~/.config/matugen/templates/colors-quickshell.json"
+output_path = "~/.cache/matugen/quickshell-colors.json"
+pre_hook = "mkdir -p ~/.cache/matugen"
+post_hook = "qs ipc call theme reload >/dev/null 2>&1 || true"
+
 
 [config.custom_colors.red]
 color = "#FF0000"
