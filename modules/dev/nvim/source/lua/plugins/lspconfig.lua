@@ -17,7 +17,9 @@ local servers = {
   lua_ls = {},
   nixd = {},
   prismals = {},
-  qmlls = {},
+  qmlls = {
+    cmd = { "qmlls", "-E" },
+  },
   svelte = {},
   taplo = {},
   vtsls = {},

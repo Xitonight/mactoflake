@@ -14,6 +14,7 @@ return {
       lua = { "stylua" },
       nix = { "nixfmt" },
       python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
+      qml = { "qmlformat" },
       rasi = { "prettier" },
       sh = { "shfmt" },
       toml = { "taplo" },
