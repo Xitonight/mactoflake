@@ -11,7 +11,7 @@
           style = "Fusion";
         };
         Fonts = {
-          fixed = "\"CaskaydiaCove Nerd Font Mono,12\"";
+          fixed = "\"Monospace,12\"";
           general = "\"Sans,14\"";
         };
       };

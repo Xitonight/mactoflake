@@ -7,7 +7,7 @@
         volume = 75;
         volume-max = 100;
         keep-open = "yes";
-        osd-font = "CaskaydiaCove Nerd Font";
+        osd-font = "monospace";
       };
     };
   };

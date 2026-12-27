@@ -3,7 +3,7 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        nerd-fonts.caskaydia-cove
+        nerd-fonts.roboto-mono
         noto-fonts-color-emoji
       ];
 
@@ -15,9 +15,12 @@
     {
       fonts = {
         packages = with pkgs; [
-          nerd-fonts.caskaydia-cove
+          nerd-fonts.roboto-mono
           poppins
+          roboto
+          noto-fonts
           noto-fonts-color-emoji
+          material-symbols
           font-awesome
           monocraft
         ];
@@ -25,9 +28,15 @@
         fontconfig = {
           enable = true;
           defaultFonts = {
-            monospace = [ "CaskaydiaCove Nerd Font" ];
-            serif = [ "Poppins" ];
-            sansSerif = [ "Poppins" ];
+            monospace = [
+              "RobotoMono Nerd Font"
+              "Noto Sans Mono"
+            ];
+            serif = [ "Noto Serif" ];
+            sansSerif = [
+              "Roboto"
+              "Noto Sans"
+            ];
             emoji = [ "Noto Color Emoji" ];
           };
         };
