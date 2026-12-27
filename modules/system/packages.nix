@@ -1,6 +1,6 @@
 {
   flake.nixosModules.packages =
-    { pkgs, ... }:
+    { pkgs, inputs, ... }:
     {
       environment.systemPackages = with pkgs; [
         # --- CLI ---
@@ -21,6 +21,7 @@
         bitwarden-cli
         tldr
         jq
+        inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
 
         # --- Editor ---
         neovim
