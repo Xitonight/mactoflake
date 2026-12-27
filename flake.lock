@@ -125,11 +125,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1798272428,
-        "narHash": "sha256-yYvw8gnH9+wsPzuzQfeObus5+VZy87vWhwbTjDamnNQ=",
+        "lastModified": 1798344169,
+        "narHash": "sha256-mIrJo1zTL61DYgeeDS7hh4MNMoEk5ChZ2udYkHWKKdU=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "4a48da8fed989b0916fa0f8d246912624bba66f0",
+        "rev": "86125e5c469fdc738f23f5293340486f68da18e4",
         "type": "gitlab"
       },
       "original": {
@@ -781,6 +781,27 @@
         "type": "github"
       }
     },
+    "mactoshell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "quickshell": "quickshell"
+      },
+      "locked": {
+        "lastModified": 1798345265,
+        "narHash": "sha256-n0Gzs/4xWYaaEQXcChDkW/SUhNlYFjOse9F46xIFqsg=",
+        "owner": "Xitonight",
+        "repo": "mactoshell",
+        "rev": "794971cc56fd78620540067d1b7273fe3f9ada4e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Xitonight",
+        "repo": "mactoshell",
+        "type": "github"
+      }
+    },
     "minecraft-plymouth-theme": {
       "inputs": {
         "flake-parts": "flake-parts_3",
@@ -1126,11 +1147,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1798328168,
-        "narHash": "sha256-tMgH2uJQgzFZMLgn77V7uZHKeKufZzpP3w7mFMLxhlY=",
+        "lastModified": 1798343619,
+        "narHash": "sha256-BAtGVcFBLckTBUJvatCb0yeE4ounA3F67YivKlERLuM=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "6a0362f7dfa8eb0094107d9875c7ac2b5fd67c6c",
+        "rev": "87cd485637992196b3d4f6aafb283a675b739f9b",
         "type": "github"
       },
       "original": {
@@ -1161,6 +1182,27 @@
         "type": "github"
       }
     },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "mactoshell",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "owner": "quickshell-mirror",
+        "repo": "quickshell",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "type": "github"
+      },
+      "original": {
+        "owner": "quickshell-mirror",
+        "repo": "quickshell",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
@@ -1173,6 +1215,7 @@
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "import-tree": "import-tree",
+        "mactoshell": "mactoshell",
         "minecraft-plymouth-theme": "minecraft-plymouth-theme",
         "minegrub-theme": "minegrub-theme",
         "nix-index-database": "nix-index-database",
