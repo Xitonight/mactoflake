@@ -15,7 +15,9 @@
   "seasonalThemesOptIn": "winter-2026",
   "trustedWorkspaces": [
     "/home/xitonight/projects/active/nixpkgs",
-    "/home/xitonight/.mactoflake"
+    "/home/xitonight/.mactoflake",
+    "/home/xitonight",
+    "/home/xitonight/projects/active/shell"
   ],
   "usageIndicators": [
     "context",
