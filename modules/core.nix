@@ -23,7 +23,8 @@
       self.nixosModules.packages
       self.nixosModules.polkit
       self.nixosModules.power
-      self.nixosModules.quickshare
+      # Disabled: rquickshare 0.11.5 fails to compile bluer 0.17.3 under nixpkgs 27.05 Rust.
+      # self.nixosModules.quickshare
       self.nixosModules.steam
       self.nixosModules.udev
       self.nixosModules.virtualization
