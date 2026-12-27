@@ -9,6 +9,10 @@
       gazelle =
         inputs.gazelle-tui.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
           (old: {
+            # gazelle-tui installs files directly into $out/share/gazelle-tui/
+            # without .dist-info metadata, which fails nixpkgs' pythonMetadataCheckPhase.
+            dontCheckPythonMetadata = true;
+
             # Disable Textual ANSI color mode so DataTable headers use the
             # user-theme palette ($panel / $foreground) instead of the
             # terminal's ansi_bright_blue behind ansi_default foreground.
