@@ -29,6 +29,8 @@
         ".gemini/antigravity-cli/settings.json".source = mkOutOfStoreSymlink "${sourceDir}/settings.json";
         ".gemini/antigravity-cli/keybindings.json".source =
           mkOutOfStoreSymlink "${sourceDir}/keybindings.json";
+        ".gemini/config/agents/committer.md".source =
+          mkOutOfStoreSymlink "${sourceDir}/agents/committer.md";
       };
     };
 }
