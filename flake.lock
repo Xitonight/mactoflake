@@ -785,15 +785,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "quickshell": "quickshell"
+        ]
       },
       "locked": {
-        "lastModified": 1798345265,
-        "narHash": "sha256-n0Gzs/4xWYaaEQXcChDkW/SUhNlYFjOse9F46xIFqsg=",
+        "lastModified": 1798392613,
+        "narHash": "sha256-g6GwBd++84ni3h5wmnUS0M94RCciCFU6UQKjodaQ2tE=",
         "owner": "Xitonight",
         "repo": "mactoshell",
-        "rev": "794971cc56fd78620540067d1b7273fe3f9ada4e",
+        "rev": "2f3c30a1a71f7f95db267ac2d7104c19bc0c81e9",
         "type": "github"
       },
       "original": {
@@ -1179,27 +1178,6 @@
       "original": {
         "owner": "cachix",
         "repo": "git-hooks.nix",
-        "type": "github"
-      }
-    },
-    "quickshell": {
-      "inputs": {
-        "nixpkgs": [
-          "mactoshell",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792651682,
-        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
-        "owner": "quickshell-mirror",
-        "repo": "quickshell",
-        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
-        "type": "github"
-      },
-      "original": {
-        "owner": "quickshell-mirror",
-        "repo": "quickshell",
         "type": "github"
       }
     },
