@@ -31,4 +31,10 @@ Format: `<type>[optional scope][optional !]: <description>`
 - Body: omit by default. Add only for non-obvious *why* or critical context; wrap at 72 chars. Never restate the diff.
 - Do not add `Co-authored-by` or filler footers.
 
+## Tagging
+Only create a git tag when explicitly requested (typically for version bumps).
+- Use `major.minor.hotfix` versioning, matching any existing prefix convention from `git tag --sort=-v:refname | head -n 5` (e.g., `v1.2.3` vs `1.2.3`).
+- Create an annotated tag (`git tag -a <tag> -m "<tag>"`) on the target commit; confirm with the user if the bump level is unclear.
+- Report created tags in the final summary. Do not push tags unless explicitly asked.
+
 If run as a subagent, return the final summary via `send_message`.
