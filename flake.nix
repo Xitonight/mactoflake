@@ -68,6 +68,11 @@
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mactoshell = {
+      url = "github:Xitonight/mactoshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

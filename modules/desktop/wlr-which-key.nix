@@ -76,7 +76,7 @@
             {
               key = "n";
               desc = "Notifications";
-              cmd = "swaync-client -t -sw";
+              cmd = "mactoshell notifications toggle";
               keep_open = true;
             }
             {

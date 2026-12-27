@@ -6,8 +6,6 @@ hl.on("hyprland.start", function()
 
 	hl.exec_cmd("awww-daemon")
 
-	hl.exec_cmd("swaync")
-
 	hl.exec_cmd("[workspace special silent] Telegram")
 	hl.exec_cmd("[workspace 2 silent] zen-beta")
 	hl.exec_cmd("[workspace 3 silent] " .. (os.getenv("MACTOFLAKE_SSH_AGENT") or "1password"))

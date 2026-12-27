@@ -46,7 +46,7 @@
       self.homeModules.secretspec
       self.homeModules.ssh
       self.homeModules.starship
-      self.homeModules.swaync
+      self.homeModules.mactoshell
       self.homeModules.tmux
       self.homeModules.herdr
       self.homeModules.vesktop

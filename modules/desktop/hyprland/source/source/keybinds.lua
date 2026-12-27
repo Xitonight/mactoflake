@@ -144,7 +144,7 @@ hl.bind("SUPER + V", hl.dsp.exec_cmd('vicinae "vicinae://launch/clipboard/histor
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("wlr-which-key-menu"))
 
 -- System
-hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind("SUPER + N", hl.dsp.exec_cmd("mactoshell notifications smart"))
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("nos start"))
 hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("kitty --class kitty-floating nos watch"))
 hl.bind("SUPER + SHIFT + CTRL + ALT + Escape", hl.dsp.exit())
@@ -168,21 +168,9 @@ hl.bind("XF86AudioMedia", hl.dsp.exec_cmd("playerctl play-pause"))
 hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"))
 
 -- Volume
-local function volume_notify()
-	return [[v="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"; p="$(echo "$v" | awk '{print int($2*100)}')"; echo "$v" | grep -q MUTED && notify-send -t 900 -h string:x-canonical-private-synchronous:volume "Muted" || notify-send -t 900 -h string:x-canonical-private-synchronous:volume -h int:value:"$p" "Volume ${p}%"]]
-end
-
-hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+; " .. volume_notify()),
-	{ repeating = true }
-)
-hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-; " .. volume_notify()),
-	{ repeating = true }
-)
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; " .. volume_notify()))
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("mactoshell osd volume up"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("mactoshell osd volume down"), { repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("mactoshell osd volume mute"))
 
 -- Screenshots
 local function shot(args)
@@ -196,13 +184,5 @@ hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd(shot("-m window -m active")))
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd(shot("-m region")))
 
 -- Brightness
-local function brightness_notify()
-	return [[p="$(brightnessctl info | awk -F'[(%]' '/Current brightness/ {print $2}')"; [ -n "$p" ] && notify-send -t 900 -h string:x-canonical-private-synchronous:brightness -h int:value:"$p" "Brightness ${p}%"]]
-end
-
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+; " .. brightness_notify()), { repeating = true })
-hl.bind(
-	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl set 5%-; " .. brightness_notify()),
-	{ repeating = true }
-)
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("mactoshell osd brightness up"), { repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("mactoshell osd brightness down"), { repeating = true })
