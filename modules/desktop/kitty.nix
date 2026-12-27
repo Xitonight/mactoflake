@@ -10,7 +10,7 @@
       settings = {
         allow_remote_control = true;
         listen_on = "unix:/tmp/kitty";
-        font_size = 17;
+        font_size = 18;
         enable_audio_bell = false;
         window_padding_width = 14;
         hide_window_decorations = true;
