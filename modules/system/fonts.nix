@@ -15,6 +15,8 @@
     {
       fonts = {
         packages = with pkgs; [
+          (pkgs.google-fonts.override { fonts = [ "Google Sans Flex" ]; })
+          googlesans-code
           nerd-fonts.roboto-mono
           poppins
           roboto
@@ -29,11 +31,13 @@
           enable = true;
           defaultFonts = {
             monospace = [
+              "Google Sans Code"
               "RobotoMono Nerd Font"
               "Noto Sans Mono"
             ];
             serif = [ "Noto Serif" ];
             sansSerif = [
+              "Google Sans Flex"
               "Roboto"
               "Noto Sans"
             ];
