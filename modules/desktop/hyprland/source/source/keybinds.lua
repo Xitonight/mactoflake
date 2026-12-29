@@ -172,18 +172,11 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("mactoshell osd volume up"), { r
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("mactoshell osd volume down"), { repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("mactoshell osd volume mute"))
 
--- Screenshots
-local function shot(args)
-	return [[mkdir -p ~/.cache/hyprshot && hyprshot ]]
-		.. args
-		.. [[ --clipboard-only -s && wl-paste --type image/png > ~/.cache/hyprshot/last.png && notify-send -t 5000 -a Hyprshot -i ~/.cache/hyprshot/last.png "Screenshot" "Copied to clipboard"]]
-end
-
-hl.bind("SUPER + P", hl.dsp.exec_cmd(shot("-m output -m active")))
-hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd(shot("-m window -m active")))
-hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd(shot("-m region")))
-
--- Screen recording
+-- Screenshots & screen recording
+hl.bind("SUPER + P", hl.dsp.exec_cmd("screenshot output"))
+hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("screenshot window"))
+hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("screenshot region"))
+hl.bind("SUPER + CTRL + P", hl.dsp.exec_cmd("screenshot region --edit"))
 hl.bind("SUPER + R", hl.dsp.exec_cmd("screenrecord toggle"))
 
 -- Brightness

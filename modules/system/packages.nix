@@ -33,10 +33,10 @@
         # --- Desktop / Hyprland ---
         hyprpolkitagent
         udiskie
-        hyprshot
         hyprpicker
         grim
         slurp
+        satty
         playerctl
         brightnessctl
         wiremix

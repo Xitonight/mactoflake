@@ -119,6 +119,80 @@
           main "$@"
         '')
 
+        (pkgs.writeShellScriptBin "screenshot" ''
+          set -euo pipefail
+
+          mode="''${1:-region}"
+          edit=0
+          shift || true
+          for arg in "$@"; do
+            case "$arg" in
+              --edit|-e) edit=1 ;;
+              -h|--help)
+                cat <<EOF
+          Usage: screenshot [output|window|region] [--edit]
+
+          Captures a screenshot with grim (+ mactoshell region selector for region),
+          saves it to ~/pics/screenshots, and copies it to the clipboard. Pass --edit
+          to open the capture in satty for annotation first.
+          EOF
+                exit 0
+                ;;
+              *)
+                printf 'screenshot: unknown option: %s\n' "$arg" >&2
+                exit 1
+                ;;
+            esac
+          done
+
+          outdir="''${XDG_PICTURES_DIR:-$HOME/pics}/screenshots"
+          mkdir -p "$outdir"
+          outfile="$outdir/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"
+
+          geom=""
+          output=""
+          case "$mode" in
+            output)
+              output="$(hyprctl -j monitors | ${pkgs.jq}/bin/jq -r '.[] | select(.focused) | .name')"
+              [ -z "$output" ] && exit 1
+              ;;
+            window)
+              geom="$(hyprctl -j activewindow | ${pkgs.jq}/bin/jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')"
+              if [ -z "$geom" ] || [ "$geom" = "null,null nullxnull" ]; then
+                notify-send -t 3000 -a Screenshot "Screenshot" "No active window"
+                exit 1
+              fi
+              ;;
+            region)
+              geom="$(mactoshell region --mode region --format slurp)" || exit 0
+              [ -z "$geom" ] && exit 0
+              ;;
+            *)
+              printf 'screenshot: unknown mode: %s (expected output, window, or region)\n' "$mode" >&2
+              exit 1
+              ;;
+          esac
+
+          capture() {
+            if [ -n "$output" ]; then
+              ${pkgs.grim}/bin/grim -o "$output" "$@"
+            else
+              ${pkgs.grim}/bin/grim -g "$geom" "$@"
+            fi
+          }
+
+          if [ "$edit" -eq 1 ]; then
+            capture - | ${pkgs.satty}/bin/satty \
+              --filename - \
+              --output-filename "$outfile" \
+              --copy-command ${pkgs.wl-clipboard}/bin/wl-copy
+          else
+            capture "$outfile"
+            ${pkgs.wl-clipboard}/bin/wl-copy --type image/png < "$outfile"
+            notify-send -t 5000 -a Screenshot -i "$outfile" "Screenshot" "Saved to $(basename "$outfile") and copied to clipboard"
+          fi
+        '')
+
         (pkgs.writeShellScriptBin "screenrecord" ''
           set -euo pipefail
 

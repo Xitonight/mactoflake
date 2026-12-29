@@ -6,10 +6,6 @@
 
       kbdLayoutNext = ''hyprctl switchxkblayout current next && notify-send -t 1500 "Layout: $(hyprctl devices | awk '/Main: yes/{f=1} f && /Active keymap:/{sub(/.*Active keymap: /, ""); print; exit}')"'';
 
-      shot =
-        mode:
-        ''mkdir -p ~/.cache/hyprshot && hyprshot ${mode} --clipboard-only -s && wl-paste --type image/png > ~/.cache/hyprshot/last.png && notify-send -t 5000 -a Hyprshot -i ~/.cache/hyprshot/last.png "Screenshot" "Copied to clipboard"'';
-
       menu = [
         {
           key = "p";
@@ -49,17 +45,32 @@
             {
               key = "o";
               desc = "Output";
-              cmd = shot "-m output -m active";
+              cmd = "screenshot output";
             }
             {
               key = "w";
               desc = "Window";
-              cmd = shot "-m window -m active";
+              cmd = "screenshot window";
             }
             {
               key = "r";
               desc = "Region";
-              cmd = shot "-m region";
+              cmd = "screenshot region";
+            }
+            {
+              key = "e";
+              desc = "Annotate region";
+              cmd = "screenshot region --edit";
+            }
+            {
+              key = "O";
+              desc = "Annotate output";
+              cmd = "screenshot output --edit";
+            }
+            {
+              key = "W";
+              desc = "Annotate window";
+              cmd = "screenshot window --edit";
             }
           ];
         }
