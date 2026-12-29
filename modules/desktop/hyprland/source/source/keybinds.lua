@@ -140,8 +140,8 @@ hl.bind("SUPER + Period", hl.dsp.exec_cmd('vicinae "vicinae://launch/core/search
 hl.bind("SUPER + Comma", hl.dsp.exec_cmd('vicinae "vicinae://launch/@sovereign/awww-switcher/wpgrid?toggle=true"'))
 hl.bind("SUPER + V", hl.dsp.exec_cmd('vicinae "vicinae://launch/clipboard/history?toggle=true"'))
 
--- wlr-which-key
-hl.bind("SUPER + Space", hl.dsp.exec_cmd("wlr-which-key-menu"))
+-- WhichKey
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("mactoshell whichkey toggle"))
 
 -- System
 hl.bind("SUPER + N", hl.dsp.exec_cmd("mactoshell notifications smart"))

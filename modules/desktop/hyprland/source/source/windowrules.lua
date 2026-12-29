@@ -84,10 +84,6 @@ hl.layer_rule({
 	no_anim = true,
 })
 
-hl.layer_rule({
-	match = { namespace = "wlr_which_key" },
-	no_anim = true,
-})
 -- Useful rules
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({
