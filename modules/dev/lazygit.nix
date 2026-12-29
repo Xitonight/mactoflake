@@ -4,11 +4,19 @@
       enable = true;
       settings = {
         quitOnTopLevelReturn = true;
-        git.overrideGpg = true;
-        gui.theme.selectedLineBgColor = [
-          "bold"
-          "underline"
-        ];
+        git = {
+          overrideGpg = true;
+          diffRenderers = [
+            { type = "rawGit"; }
+          ];
+        };
+        gui = {
+          separateStagedAndUnstagedFiles = false;
+          theme.selectedLineBgColor = [
+            "bold"
+            "underline"
+          ];
+        };
       };
     };
   };
