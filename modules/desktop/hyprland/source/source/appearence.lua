@@ -19,7 +19,7 @@ hl.config({
 			active_border = c.primary,
 			inactive_border = c.outline_variant,
 		},
-		border_size = 3,
+		border_size = 2,
 		layout = "dwindle",
 		gaps_in = 4,
 		gaps_out = 16,
@@ -33,7 +33,7 @@ hl.config({
 		dim_inactive = true,
 		dim_special = 0.3,
 
-		rounding = 16,
+		rounding = 18,
 		shadow = {
 			enabled = false,
 		},
