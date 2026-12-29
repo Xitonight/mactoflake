@@ -37,8 +37,10 @@
         };
       };
 
-      config = lib.mkIf cfg.enable {
-        services.tlp = {
+      config = {
+        services.upower.enable = true;
+
+        services.tlp = lib.mkIf cfg.enable {
           enable = true;
           settings = {
             START_CHARGE_THRESH_BAT0 = lib.mkIf (cfg.chargeThresholds.start != null) cfg.chargeThresholds.start;
