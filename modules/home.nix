@@ -28,6 +28,7 @@
       self.homeModules.gh
       self.homeModules.git
       self.homeModules.gtk
+      self.homeModules.hypridle
       self.homeModules.hyprland
       self.homeModules.kitty
       self.homeModules.lazygit

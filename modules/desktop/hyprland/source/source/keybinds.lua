@@ -145,6 +145,7 @@ hl.bind("SUPER + Space", hl.dsp.exec_cmd("mactoshell whichkey toggle"))
 
 -- System
 hl.bind("SUPER + N", hl.dsp.exec_cmd("mactoshell notifications smart"))
+hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("nos start"))
 hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("kitty --class kitty-floating nos watch"))
 hl.bind("SUPER + SHIFT + CTRL + ALT + Escape", hl.dsp.exit())
