@@ -14,6 +14,7 @@
       self.nixosModules.bluetooth
       self.nixosModules.containers
       self.nixosModules.fonts
+      self.nixosModules.gpu-screen-recorder
       self.nixosModules.greetd
       self.nixosModules.hyprland
       self.nixosModules.kanata

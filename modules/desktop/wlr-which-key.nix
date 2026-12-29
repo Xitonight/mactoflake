@@ -64,6 +64,27 @@
           ];
         }
         {
+          key = "r";
+          desc = "Record";
+          submenu = [
+            {
+              key = "o";
+              desc = "Output";
+              cmd = "screenrecord output";
+            }
+            {
+              key = "r";
+              desc = "Region";
+              cmd = "screenrecord region";
+            }
+            {
+              key = "s";
+              desc = "Stop";
+              cmd = "screenrecord stop";
+            }
+          ];
+        }
+        {
           key = "t";
           desc = "Toggles";
           submenu = [

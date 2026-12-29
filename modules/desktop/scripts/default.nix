@@ -118,6 +118,106 @@
 
           main "$@"
         '')
+
+        (pkgs.writeShellScriptBin "screenrecord" ''
+          set -euo pipefail
+
+          action="''${1:-toggle}"
+          outdir="''${XDG_VIDEOS_DIR:-$HOME/videos}/recordings"
+          rundir="''${XDG_RUNTIME_DIR:-/tmp}/screenrecord"
+          pidfile="$rundir/gsr.pid"
+          statefile="$rundir/last.path"
+
+          mkdir -p "$outdir" "$rundir"
+
+          is_recording() {
+            [ -f "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null
+          }
+
+          stop_recording() {
+            if ! is_recording; then
+              rm -f "$pidfile"
+              notify-send -t 2500 -a "Screen Record" "Screen Record" "No active recording"
+              return 0
+            fi
+            local pid saved
+            pid="$(cat "$pidfile")"
+            saved="$(cat "$statefile" 2>/dev/null || true)"
+            kill -SIGINT "$pid"
+            # wait for gpu-screen-recorder to flush and finalize the mp4
+            for _ in $(seq 1 50); do
+              kill -0 "$pid" 2>/dev/null || break
+              sleep 0.1
+            done
+            rm -f "$pidfile"
+            if [ -n "$saved" ]; then
+              notify-send -t 5000 -a "Screen Record" "Recording saved" "$(basename "$saved")"
+            else
+              notify-send -t 4000 -a "Screen Record" "Recording stopped"
+            fi
+          }
+
+          start_recording() {
+            local mode="$1"
+            if is_recording; then
+              stop_recording
+              return 0
+            fi
+
+            local outfile="$outdir/recording_$(date +%Y-%m-%d_%H-%M-%S).mp4"
+            local args=(-f 60 -a default_output -o "$outfile")
+
+            case "$mode" in
+              output)
+                local output
+                output="$(hyprctl -j monitors | ${pkgs.jq}/bin/jq -r '.[] | select(.focused) | .name')"
+                [ -z "$output" ] && exit 1
+                args=(-w "$output" "''${args[@]}")
+                ;;
+              region)
+                local region
+                region="$(mactoshell region --mode region --format gsr)" || exit 0
+                [ -z "$region" ] && exit 0
+                args=(-w region -region "$region" "''${args[@]}")
+                ;;
+              *)
+                printf 'screenrecord: unknown mode: %s (expected output, region, toggle, or stop)\n' "$mode" >&2
+                exit 1
+                ;;
+            esac
+
+            printf '%s\n' "$outfile" > "$statefile"
+            gpu-screen-recorder "''${args[@]}" >/dev/null 2>&1 &
+            local pid=$!
+            printf '%s\n' "$pid" > "$pidfile"
+            notify-send -t 3000 -a "Screen Record" "Recording started" "Press SUPER+R to stop"
+          }
+
+          case "$action" in
+            toggle)
+              if is_recording; then
+                stop_recording
+              else
+                start_recording output
+              fi
+              ;;
+            stop) stop_recording ;;
+            output|region) start_recording "$action" ;;
+            -h|--help)
+              cat <<EOF
+          Usage: screenrecord [toggle|output|region|stop]
+
+          Records video with desktop audio via gpu-screen-recorder to
+          ~/videos/recordings. Calling toggle (or any start mode while recording)
+          stops and finalizes the current recording.
+          EOF
+              ;;
+            *)
+              printf 'screenrecord: unknown action: %s\n' "$action" >&2
+              exit 1
+              ;;
+          esac
+        '')
       ];
     };
 }

@@ -183,6 +183,9 @@ hl.bind("SUPER + P", hl.dsp.exec_cmd(shot("-m output -m active")))
 hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd(shot("-m window -m active")))
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd(shot("-m region")))
 
+-- Screen recording
+hl.bind("SUPER + R", hl.dsp.exec_cmd("screenrecord toggle"))
+
 -- Brightness
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("mactoshell osd brightness up"), { repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("mactoshell osd brightness down"), { repeating = true })
