@@ -46,6 +46,7 @@
             "security.insecure_field_warning.contextual.enabled" = false;
 
             # UI
+            "widget.use-xdg-desktop-portal.file-picker" = 1;
             "zen.workspaces.continue-where-left-off" = true;
             "zen.view.compact.hide-tabbar" = true;
             "zen.workspaces.separate-essentials" = false; # Show essential pins in all workspaces

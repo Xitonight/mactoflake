@@ -1,11 +1,39 @@
 {
   flake.homeModules.xdg =
-    { config, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     let
       hd = config.home.homeDirectory;
+      yaziWrapper = pkgs.writeShellScript "yazi-wrapper" ''
+        set -e
+
+        multiple="$1"
+        directory="$2"
+        save="$3"
+        path="$4"
+        out="$5"
+
+        if [ "$directory" = "1" ]; then
+          exec ${lib.getExe config.programs.kitty.package} --class=file_chooser -e ${lib.getExe config.programs.yazi.package} --chooser-file="$out" --cwd-file="$out" "$path"
+        else
+          exec ${lib.getExe config.programs.kitty.package} --class=file_chooser -e ${lib.getExe config.programs.yazi.package} --chooser-file="$out" "$path"
+        fi
+      '';
     in
     {
       xdg = {
+        configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+          [filechooser]
+          cmd=${yaziWrapper}
+          default_dir=$HOME
+          open_mode=suggested
+          save_mode=last
+        '';
+
         userDirs = {
           enable = true;
           setSessionVariables = true;

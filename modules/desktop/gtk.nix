@@ -55,6 +55,8 @@
 
       home.sessionVariables = {
         XCURSOR_SIZE = "24";
+        GTK_USE_PORTAL = "1";
+        GDK_DEBUG = "portals";
       };
     };
 }

@@ -65,7 +65,17 @@
         xdg.portal = {
           enable = true;
           xdgOpenUsePortal = true;
-          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+          extraPortals = with pkgs; [
+            xdg-desktop-portal-gtk
+            xdg-desktop-portal-termfilechooser
+          ];
+          config.common = {
+            default = [
+              "hyprland"
+              "gtk"
+            ];
+            "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+          };
         };
 
         services.gnome.gnome-keyring.enable = true;

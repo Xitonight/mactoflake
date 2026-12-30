@@ -7,7 +7,7 @@
           color_scheme_path = "${colorsDir}/matugen.conf";
           custom_palette = true;
           icon_theme = "Papirus-Dark";
-          standard_dialogs = "gtk3";
+          standard_dialogs = "xdgdesktopportal";
           style = "Fusion";
         };
         Fonts = {
