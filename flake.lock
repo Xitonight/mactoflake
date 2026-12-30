@@ -788,11 +788,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798571899,
-        "narHash": "sha256-eGft/2w9QBQcQ4moIlsb/s08E1f+S3PVgomD71pGU/Y=",
+        "lastModified": 1798622696,
+        "narHash": "sha256-Acx26oliZxARo7Edz5OpIFXpEkCzDBdT2ZpiTV1nSpY=",
         "owner": "Xitonight",
         "repo": "mactoshell",
-        "rev": "f11406c0bc4782a1ba773472d65f8fb13b59cc33",
+        "rev": "42026e47c4e56807e890c25fd804d3bf90f8f2e6",
         "type": "github"
       },
       "original": {
