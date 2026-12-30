@@ -49,7 +49,7 @@
     {
       programs.herdr = lib.mkIf (multiplexer == "herdr") {
         enable = true;
-        package = inputs.herdr.packages.${pkgs.system}.herdr;
+        package = inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr;
         settings = {
           onboarding = false;
 

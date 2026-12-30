@@ -11,7 +11,7 @@
 
       services.tguserbot = {
         enable = true;
-        package = inputs.tguserbot.packages.${pkgs.system}.default;
+        package = inputs.tguserbot.packages.${pkgs.stdenv.hostPlatform.system}.default;
         environmentFile = config.sops.templates.tguserbot-env.path;
       };
 
