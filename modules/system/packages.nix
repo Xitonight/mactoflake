@@ -47,7 +47,6 @@
         pywal
 
         # --- Notifications ---
-        swaynotificationcenter
         libnotify
 
         # --- Desktop apps ---
