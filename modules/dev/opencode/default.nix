@@ -16,15 +16,15 @@
           autoupdate = false;
         };
 
-        tui = {
-          leader_timeout = 2000;
-          plugin = [ "./herdr-tui-session.js" ];
+        cli = {
+          leader.timeout = 2000;
+          plugins = [ "./herdr-tui-session.js" ];
           keybinds = {
             leader = "ctrl+o";
-            app_exit = "ctrl+c,<leader>q";
-            editor_open = "ctrl+e";
-            messages_half_page_up = "ctrl+u";
-            messages_half_page_down = "ctrl+d";
+            "app.exit" = "ctrl+c,<leader>q";
+            "prompt.editor" = "ctrl+e";
+            "session.half.page.up" = "ctrl+u";
+            "session.half.page.down" = "ctrl+d";
           };
         };
 
