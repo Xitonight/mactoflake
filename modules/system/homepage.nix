@@ -514,14 +514,6 @@
           '';
         };
 
-        services.glances = {
-          enable = true;
-          openFirewall = true;
-          # glances 5.0.0.1 ships .dist-info/METADATA with version 5.0.0,
-          # which fails nixpkgs 27.05's pythonMetadataCheckPhase.
-          package = pkgs.glances.overrideAttrs { dontCheckPythonMetadata = true; };
-        };
-
         sops.secrets = {
           homepage-jellyfin-api-key = {
             sopsFile = ../../secrets/homepage.yaml;

@@ -20,6 +20,7 @@
       ./hardware-configuration.nix
       self.nixosModules.base
       self.nixosModules.containers
+      self.nixosModules.glances
       self.nixosModules.minecraft
       self.nixosModules.home-manager
       {
@@ -100,7 +101,10 @@
           allowedTCPPorts = [ 25565 ];
           interfaces = {
             tailscale0 = {
-              allowedTCPPorts = [ 22 ];
+              allowedTCPPorts = [
+                22
+                61208
+              ];
               allowedUDPPorts = [ 25565 ];
             };
             eno1.allowedTCPPorts = [ 22 ];

@@ -30,6 +30,7 @@
       self.nixosModules.pihole
       self.nixosModules.vaultwarden
       self.nixosModules.glance
+      self.nixosModules.glances
       self.nixosModules.homepage
       self.nixosModules.printing
       self.nixosModules.tguserbot
@@ -142,6 +143,7 @@
               8989
               9696
               28981
+              61208
             ];
             allowedUDPPorts = [ 53 ];
           };
