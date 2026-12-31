@@ -1,0 +1,391 @@
+title: HQ
+views:
+  - title: HQ
+    path: hq
+    icon: mdi:view-dashboard-variant
+    type: sections
+    max_columns: 3
+    badges:
+      - type: entity
+        entity: sensor.mactoxy_battery_level
+        name: mactoxy
+        show_name: true
+      - type: entity
+        entity: switch.pi_hole
+        name: Pi-hole
+        show_name: true
+        tap_action:
+          action: toggle
+      - type: entity
+        entity: sensor.jellyfin_mactarello_active_clients
+        name: Jellyfin
+        show_name: true
+      - type: entity
+        entity: scene.chill
+        name: Chill
+        show_name: true
+        tap_action:
+          action: toggle
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: mactarello
+            heading_style: title
+            icon: mdi:server
+          - type: custom:mini-graph-card
+            name: CPU Usage
+            icon: mdi:cpu-64-bit
+            entities:
+              - entity: sensor.mactarello_cpu_usage
+                name: CPU
+            hours_to_show: 6
+            points_per_hour: 12
+            line_width: 3
+            animate: true
+            show:
+              extrema: true
+              average: true
+              fill: fade
+          - type: custom:mini-graph-card
+            name: Memory Usage
+            icon: mdi:memory
+            entities:
+              - entity: sensor.mactarello_memory_usage
+                name: RAM
+            hours_to_show: 6
+            points_per_hour: 12
+            line_width: 3
+            animate: true
+            show:
+              extrema: true
+              average: true
+              fill: fade
+          - type: custom:mushroom-template-card
+            primary: AMD GPU
+            secondary: >-
+              {{ states('sensor.mactarello_amd_gpu_gpu_amd0_processor_usage') }}% load ·
+              {{ states('sensor.mactarello_amd_gpu_gpu_amd0_memory_usage') }}% VRAM ·
+              {{ states('sensor.mactarello_amd_gpu_gpu_amd0_temperature') }}°C
+            icon: mdi:expansion-card
+            icon_color: purple
+            layout: horizontal
+          - type: custom:mushroom-template-card
+            primary: Docker Containers
+            secondary: >-
+              {{ states('sensor.mactarello_containers_active') }} active ·
+              {{ states('sensor.mactarello_containers_cpu_usage') }}% CPU ·
+              {{ states('sensor.mactarello_containers_memory_used') }} MiB
+            icon: mdi:docker
+            icon_color: blue
+            layout: horizontal
+          - type: custom:mushroom-template-card
+            primary: Thermals & Uptime
+            secondary: >-
+              CPU {{ states('sensor.mactarello_tctl_temperature') }}°C ·
+              Up {{ relative_time(as_datetime(states('sensor.mactarello_uptime'))) if states('sensor.mactarello_uptime') not in ['unknown', 'unavailable'] else '—' }}
+            icon: mdi:thermometer
+            icon_color: orange
+            layout: horizontal
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Tailscale Network
+            heading_style: title
+            icon: mdi:lan
+          - type: custom:mushroom-template-card
+            primary: mactarello
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.mactarello_connected_to_control', 'on') else 'Disconnected' }}
+              · {{ states('sensor.mactarello_ip_address') }}
+            icon: mdi:server
+            icon_color: "{{ 'amber' if is_state('binary_sensor.mactarello_connected_to_control', 'on') else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            primary: mactoncino
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.mactoncino_connected_to_control', 'on') else 'Offline' }}
+              · {{ relative_time(as_datetime(states('sensor.mactoncino_last_seen'))) + ' ago' if states('sensor.mactoncino_last_seen') not in ['unknown', 'unavailable'] else '' }}
+            icon: mdi:minecraft
+            icon_color: "{{ 'green' if is_state('binary_sensor.mactoncino_connected_to_control', 'on') else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            primary: mactone
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.mactone_connected_to_control', 'on') else 'Offline' }}
+              · {{ states('sensor.mactone_ip_address') }}
+            icon: mdi:desktop-tower
+            icon_color: "{{ 'amber' if is_state('binary_sensor.mactone_connected_to_control', 'on') else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            primary: mactopad
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.mactopad_connected_to_control', 'on') else 'Offline' }}
+              · {{ states('sensor.mactopad_ip_address') }}
+            icon: mdi:laptop
+            icon_color: "{{ 'amber' if is_state('binary_sensor.mactopad_connected_to_control', 'on') else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            primary: mactoxy
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.mactoxy_connected_to_control', 'on') else 'Offline' }}
+              · {{ states('sensor.mactoxy_battery_level') }}%
+            icon: mdi:cellphone
+            icon_color: "{{ 'amber' if is_state('binary_sensor.mactoxy_connected_to_control', 'on') else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            primary: mactoflint
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.mactoflint_connected_to_control', 'on') else 'Offline' }}
+              · {{ states('sensor.mactoflint_ip_address') }}
+            icon: mdi:devices
+            icon_color: "{{ 'amber' if is_state('binary_sensor.mactoflint_connected_to_control', 'on') else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            primary: NTB0000001
+            secondary: >-
+              {{ 'Connected' if is_state('binary_sensor.ntb0000001_connected_to_control', 'on') else 'Offline' }}
+              · {{ states('sensor.ntb0000001_ip_address') }}
+            icon: mdi:laptop-account
+            icon_color: "{{ 'amber' if is_state('binary_sensor.ntb0000001_connected_to_control', 'on') else 'disabled' }}"
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Daily Glance & Media
+            heading_style: title
+            icon: mdi:view-dashboard-outline
+          - type: weather-forecast
+            entity: weather.forecast_home
+            forecast_type: daily
+            show_current: true
+            show_forecast: true
+          - type: custom:mushroom-template-card
+            entity: switch.pi_hole
+            primary: Pi-hole
+            secondary: >-
+              {{ 'Blocking' if is_state('switch.pi_hole', 'on') else 'Paused' }} ·
+              {{ states('sensor.pi_hole_ads_percentage_blocked') | float(0) | round(1) }}% blocked ·
+              {{ states('sensor.pi_hole_ads_blocked') }} ads
+            icon: mdi:pi-hole
+            icon_color: "{{ 'green' if is_state('switch.pi_hole', 'on') else 'red' }}"
+            tap_action:
+              action: toggle
+          - type: custom:mushroom-template-card
+            entity: switch.qbittorrent_alternative_speed
+            primary: qBittorrent
+            secondary: >-
+              {{ states('sensor.qbittorrent_active_torrents') }} active ·
+              ↓ {{ states('sensor.qbittorrent_download_speed') }} ·
+              ↑ {{ states('sensor.qbittorrent_upload_speed') }}
+            icon: mdi:download-circle-outline
+            icon_color: "{{ 'blue' if (states('sensor.qbittorrent_active_torrents') | int(0)) > 0 else 'disabled' }}"
+            tap_action:
+              action: toggle
+          - type: custom:mushroom-template-card
+            entity: sensor.jellyfin_mactarello_active_clients
+            primary: Jellyfin
+            secondary: >-
+              {{ states('sensor.jellyfin_mactarello_active_clients') }} active client(s)
+            icon: mdi:filmstrip
+            icon_color: "{{ 'purple' if (states('sensor.jellyfin_mactarello_active_clients') | int(0)) > 0 else 'disabled' }}"
+          - type: custom:mushroom-template-card
+            entity: sensor.sonarr_upcoming
+            primary: Sonarr
+            secondary: >-
+              {{ states('sensor.sonarr_upcoming') }} upcoming episode(s)
+            icon: mdi:television-classic
+            icon_color: cyan
+          - type: custom:mushroom-template-card
+            entity: sensor.radarr_disk_space_movies
+            primary: Radarr
+            secondary: >-
+              {{ states('sensor.radarr_disk_space_movies') }} GB free ·
+              {{ 'Healthy' if is_state('binary_sensor.radarr_health', 'off') else 'Check health' }}
+            icon: mdi:movie-open-outline
+            icon_color: "{{ 'amber' if is_state('binary_sensor.radarr_health', 'off') else 'red' }}"
+          - type: heading
+            heading: Quick Controls
+            heading_style: subtitle
+            icon: mdi:desk-lamp
+          - type: custom:mushroom-light-card
+            entity: light.scrivania
+            name: Scrivania
+            show_brightness_control: true
+            use_light_color: true
+          - type: custom:mushroom-light-card
+            entity: light.comodino
+            name: Comodino
+            show_brightness_control: true
+            use_light_color: true
+          - type: media-control
+            entity: media_player.living_room_mitv_mssp2
+
+  - title: Home
+    path: home
+    icon: mdi:home-lightbulb
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Studio & Desk (Tuya)
+            heading_style: title
+            icon: mdi:desk-lamp
+          - type: custom:mushroom-light-card
+            entity: light.scrivania
+            name: Scrivania
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+          - type: custom:mushroom-light-card
+            entity: light.comodino
+            name: Comodino
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+          - type: custom:mushroom-light-card
+            entity: light.bedroom_studio_sinistra
+            name: Studio Sinistra
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+          - type: custom:mushroom-light-card
+            entity: light.bedroom_studio_destra
+            name: Studio Destra
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living Room & TV
+            heading_style: title
+            icon: mdi:television
+          - type: media-control
+            entity: media_player.living_room_mitv_mssp2
+          - type: custom:mushroom-light-card
+            entity: light.living_room_salotto_1
+            name: Salotto 1
+            show_brightness_control: true
+            use_light_color: true
+          - type: custom:mushroom-light-card
+            entity: light.living_room_salotto_2
+            name: Salotto 2
+            show_brightness_control: true
+            use_light_color: true
+          - type: custom:mushroom-light-card
+            entity: light.living_room_salotto_3
+            name: Salotto 3
+            show_brightness_control: true
+            use_light_color: true
+          - type: custom:mushroom-entity-card
+            entity: scene.chill
+            name: Chill Scene
+            icon: mdi:weather-night
+            tap_action:
+              action: toggle
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom & Rest of House
+            heading_style: title
+            icon: mdi:lightbulb-multiple
+          - type: custom:mushroom-light-card
+            entity: light.bedroom_camera_alex_1
+            name: Camera Alex 1
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.bedroom_camera_alex_2
+            name: Camera Alex 2
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.bedroom_camera_alex_3
+            name: Camera Alex 3
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.bedroom_camera_alex_4
+            name: Camera Alex 4
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.kitchen_cucina_centro
+            name: Cucina Centro
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.kitchen_cucina_sinistra
+            name: Cucina Sinistra
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.kitchen_cucina_destra
+            name: Cucina Destra
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.bathroom_bagno
+            name: Bagno
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.hallway_corridoio_entrata
+            name: Corridoio Entrata
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.hallway_corridoio_scala
+            name: Corridoio Scala
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.alex_hallway_corridoio_alex
+            name: Corridoio Alex
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.corridoio_mamma
+            name: Corridoio Mamma
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.little_bedroom_cameretta
+            name: Cameretta
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.terrace_terrazzo
+            name: Terrazzo
+            show_brightness_control: true
+
+  - title: System
+    path: system
+    icon: mdi:cog-outline
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Automations
+            heading_style: title
+            icon: mdi:robot
+          - type: tile
+            entity: automation.dim_lights_on_jellyfin_playback
+            name: Dim lights on Jellyfin
+          - type: tile
+            entity: automation.spegni_tv_quando_la_gnugna_sparisce
+            name: Spegni TV quando la gnugna sparisce
+          - type: tile
+            entity: automation.turn_off_bedroom_on_leave
+            name: Turn off bedroom on leave
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Backups & Phone
+            heading_style: title
+            icon: mdi:backup-restore
+          - type: tile
+            entity: sensor.backup_backup_manager_state
+            name: Backup Manager
+          - type: tile
+            entity: sensor.backup_last_successful_automatic_backup
+            name: Last Backup
+          - type: tile
+            entity: sensor.backup_next_scheduled_automatic_backup
+            name: Next Backup
+          - type: tile
+            entity: sensor.mactoxy_battery_level
+            name: mactoxy Battery
+          - type: tile
+            entity: sensor.mactoxy_battery_state
+            name: mactoxy Charging

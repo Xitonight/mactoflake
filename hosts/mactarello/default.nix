@@ -32,6 +32,7 @@
       self.nixosModules.glance
       self.nixosModules.glances
       self.nixosModules.homepage
+      self.nixosModules.home-assistant
       self.nixosModules.printing
       self.nixosModules.tguserbot
       self.nixosModules.caddy
@@ -138,6 +139,7 @@
               8081
               8082
               8096
+              8123
               8222
               8688
               8989

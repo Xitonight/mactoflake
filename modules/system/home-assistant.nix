@@ -10,6 +10,10 @@
               ps.isal
               ps.zlib-ng
             ];
+            packageOverrides = self: super: {
+              # aiopyarr 23.4.0 tests fail with pytest-asyncio 0.26.0 + newer pytest
+              aiopyarr = super.aiopyarr.overridePythonAttrs { doCheck = false; };
+            };
           }).overrideAttrs
             (oldAttrs: {
               doInstallCheck = false;
@@ -19,6 +23,27 @@
           "pi_hole"
           "met"
           "tplink"
+          "tuya"
+          "luci"
+          "mobile_app"
+          "androidtv_remote"
+          "glances"
+          "tailscale"
+          "jellyfin"
+          "sonarr"
+          "radarr"
+          "qbittorrent"
+          "github"
+          "minecraft_server"
+        ];
+        themes = [
+          pkgs.home-assistant-themes.material-you-theme
+        ];
+        customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
+          material-you-utilities
+          mushroom
+          mini-graph-card
+          bubble-card
         ];
         config = {
           homeassistant = {
@@ -26,6 +51,16 @@
             latitude = 41.9028;
             longitude = 12.4964;
             unit_system = "metric";
+          };
+          mobile_app = { };
+          recorder = { };
+          history = { };
+          lovelace.dashboards.hq-dashboard = {
+            mode = "yaml";
+            title = "HQ";
+            icon = "mdi:view-dashboard-variant";
+            show_in_sidebar = true;
+            filename = "hq.yaml";
           };
           automation = "!include automations.yaml";
           scene = "!include scenes.yaml";
@@ -37,6 +72,7 @@
         "f /var/lib/hass/automations.yaml 0600 hass hass - []"
         "f /var/lib/hass/scenes.yaml 0600 hass hass - []"
         "f /var/lib/hass/scripts.yaml 0600 hass hass - []"
+        "L+ /var/lib/hass/hq.yaml - - - - ${./home-assistant-hq.yaml}"
       ];
     };
 }
