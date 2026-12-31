@@ -67,6 +67,7 @@
         ];
 
         shellAliases = {
+          nix = "noglob nix";
           pls = "sudo";
           aurora = ''for code in {000..256}; do print -P -- "$code: %F{$code}Color%f"; done'';
           l = "eza -lh --icons=auto";
