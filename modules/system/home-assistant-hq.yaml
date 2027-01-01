@@ -212,6 +212,162 @@ views:
           - type: media-control
             entity: media_player.living_room_mitv_mssp2
 
+  - title: Services
+    path: services
+    icon: mdi:server-network
+    type: sections
+    max_columns: 3
+    badges:
+      - type: entity
+        entity: sensor.mactarello_containers_active
+        name: Containers
+        show_name: true
+      - type: entity
+        entity: sensor.mactarello_containers_cpu_usage
+        name: Docker CPU
+        show_name: true
+      - type: entity
+        entity: sensor.mactarello_containers_memory_used
+        name: Docker RAM
+        show_name: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Media & Music
+            heading_style: title
+            icon: mdi:filmstrip-box-multiple
+          - type: custom:mushroom-template-card
+            primary: Jellyfin
+            secondary: >-
+              {{ 'Online' if is_state('binary_sensor.service_jellyfin', 'on') else 'Offline' }} ·
+              {{ states('sensor.jellyfin_mactarello_active_clients') }} active client(s)
+            icon: mdi:filmstrip
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_jellyfin', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: https://jelly.mactonet.com
+          - type: custom:mushroom-template-card
+            primary: Navidrome
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_navidrome', 'on') else 'Offline' }}"
+            icon: mdi:music-circle-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_navidrome', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: https://drome.mactonet.com
+          - type: custom:mushroom-template-card
+            primary: Seerr
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_seerr', 'on') else 'Offline' }}"
+            icon: mdi:movie-search-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_seerr', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: https://seerr.mactonet.com
+          - type: custom:mushroom-template-card
+            primary: DroppedNeedle
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_droppedneedle', 'on') else 'Offline' }}"
+            icon: mdi:disc-player
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_droppedneedle', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: https://needle.mactonet.com
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Downloads & *arr
+            heading_style: title
+            icon: mdi:download-multiple
+          - type: custom:mushroom-template-card
+            primary: Sonarr
+            secondary: >-
+              {{ 'Online' if is_state('binary_sensor.service_sonarr', 'on') else 'Offline' }} ·
+              {{ states('sensor.sonarr_upcoming') }} upcoming
+            icon: mdi:television-classic
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_sonarr', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:8989
+          - type: custom:mushroom-template-card
+            primary: Radarr
+            secondary: >-
+              {{ 'Online' if is_state('binary_sensor.service_radarr', 'on') else 'Offline' }} ·
+              {{ states('sensor.radarr_disk_space_movies') }} GB free
+            icon: mdi:movie-open-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_radarr', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:7878
+          - type: custom:mushroom-template-card
+            primary: Prowlarr
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_prowlarr', 'on') else 'Offline' }}"
+            icon: mdi:radar
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_prowlarr', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:9696
+          - type: custom:mushroom-template-card
+            primary: qBittorrent
+            secondary: >-
+              {{ 'Online' if is_state('binary_sensor.service_qbittorrent', 'on') else 'Offline' }} ·
+              {{ states('sensor.qbittorrent_active_torrents') }} active
+            icon: mdi:download-circle-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_qbittorrent', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:8081
+          - type: custom:mushroom-template-card
+            primary: slskd
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_slskd', 'on') else 'Offline' }}"
+            icon: mdi:music-box-multiple-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_slskd', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:5030
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Core & Infra
+            heading_style: title
+            icon: mdi:shield-check-outline
+          - type: custom:mushroom-template-card
+            primary: Vaultwarden
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_vaultwarden', 'on') else 'Offline' }}"
+            icon: mdi:shield-key-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_vaultwarden', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: https://vault.mactonet.com
+          - type: custom:mushroom-template-card
+            primary: Paperless-ngx
+            secondary: "{{ 'Online' if is_state('binary_sensor.service_paperless', 'on') else 'Offline' }}"
+            icon: mdi:file-document-multiple-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_paperless', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: https://paperless.mactonet.com/paperless/
+          - type: custom:mushroom-template-card
+            primary: Pi-hole
+            secondary: >-
+              {{ 'Online' if is_state('binary_sensor.service_pi_hole', 'on') else 'Offline' }} ·
+              {{ states('sensor.pi_hole_ads_percentage_blocked') | float(0) | round(1) }}% blocked
+            icon: mdi:pi-hole
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_pi_hole', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:3000
+          - type: custom:mushroom-template-card
+            primary: Glances
+            secondary: >-
+              {{ 'Online' if is_state('binary_sensor.service_glances', 'on') else 'Offline' }} ·
+              {{ states('sensor.mactarello_containers_active') }} container(s)
+            icon: mdi:chart-box-outline
+            icon_color: "{{ 'green' if is_state('binary_sensor.service_glances', 'on') else 'red' }}"
+            tap_action:
+              action: url
+              url_path: http://mactarello:61208
+
   - title: Home
     path: home
     icon: mdi:home-lightbulb
