@@ -55,6 +55,19 @@
           mobile_app = { };
           recorder = { };
           history = { };
+          light = [
+            {
+              platform = "group";
+              name = "Camera Alex";
+              unique_id = "camera_alex_group";
+              entities = [
+                "light.bedroom_camera_alex_1"
+                "light.bedroom_camera_alex_2"
+                "light.bedroom_camera_alex_3"
+                "light.bedroom_camera_alex_4"
+              ];
+            }
+          ];
           lovelace.dashboards.hq-dashboard = {
             mode = "yaml";
             title = "HQ";

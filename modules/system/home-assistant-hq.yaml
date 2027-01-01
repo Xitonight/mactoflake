@@ -202,16 +202,12 @@ views:
           - type: heading
             heading: Quick Controls
             heading_style: subtitle
-            icon: mdi:desk-lamp
+            icon: mdi:lightbulb-group
           - type: custom:mushroom-light-card
-            entity: light.scrivania
-            name: Scrivania
+            entity: light.camera_alex
+            name: Camera Alex (All 4)
             show_brightness_control: true
-            use_light_color: true
-          - type: custom:mushroom-light-card
-            entity: light.comodino
-            name: Comodino
-            show_brightness_control: true
+            show_color_control: true
             use_light_color: true
           - type: media-control
             entity: media_player.living_room_mitv_mssp2
@@ -289,6 +285,12 @@ views:
             heading: Bedroom & Rest of House
             heading_style: title
             icon: mdi:lightbulb-multiple
+          - type: custom:mushroom-light-card
+            entity: light.camera_alex
+            name: Camera Alex (All 4)
+            show_brightness_control: true
+            show_color_control: true
+            use_light_color: true
           - type: custom:mushroom-light-card
             entity: light.bedroom_camera_alex_1
             name: Camera Alex 1
