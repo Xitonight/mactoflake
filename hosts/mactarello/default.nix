@@ -57,6 +57,7 @@
               seerr.port = 5055;
               vault.port = 8222;
               needle.port = 8688;
+              ha.port = 8123;
             };
           };
 
