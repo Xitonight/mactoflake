@@ -17,7 +17,7 @@
 
       config = {
         services.homepage-dashboard = {
-          enable = true;
+          enable = false;
           listenPort = 8082;
           allowedHosts = "${config.networking.hostName}:8082,${config.networking.hostName}.taila7373f.ts.net,${config.networking.hostName}.taila7373f.ts.net:8082";
           environmentFiles = [ config.sops.templates.homepage-env.path ];
