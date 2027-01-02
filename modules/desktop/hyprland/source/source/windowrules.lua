@@ -1,5 +1,6 @@
 -- Float
 hl.window_rule({ match = { class = "Bitwarden" }, float = true })
+hl.window_rule({ match = { class = "com.gabm.satty" }, float = true })
 
 -- Center floating (not xwayland popups)
 hl.window_rule({ match = { xwayland = false, float = true }, center = true })
