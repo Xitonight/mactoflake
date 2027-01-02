@@ -6,30 +6,73 @@
       ...
     }:
     let
+      tmuxConf = pkgs.writeText "nos-tmux.conf" ''
+        set -g default-terminal "tmux-256color"
+        set -as terminal-features ",xterm-kitty:RGB,xterm-256color:RGB"
+        set -g remain-on-exit on
+        set -g remain-on-exit-format ""
+        set -g mouse on
+        set -g history-limit 50000
+
+        # Status bar: bottom, single line, pill caps matching main tmux colors
+        set -g status-position bottom
+        set -g status on
+        set -g status-style "bg=default,fg=brightblack"
+        set -g status-left "#[fg=colour16,bg=colour19]#[fg=colour8,bg=colour16]󱄅 nos#[fg=colour16,bg=colour19]#[bg=colour19]  "
+        set -g status-left-length 30
+        set -g status-right "#[fg=colour18]q#[fg=brightblack] detach  #[fg=colour18]C-y#[fg=brightblack] copy  #[fg=colour18]mouse#[fg=brightblack] scroll  "
+        set -g status-right-length 50
+        set -g window-status-current-style "default"
+        set -g window-status-current-format "#{?pane_dead,#{?#{==:#{pane_dead_status},0},#[fg=colour2]#[bg=colour19]#[fg=colour8]#[bg=colour2]✓ #W#[fg=colour2]#[bg=colour19],#[fg=colour1]#[bg=colour19]#[fg=colour8]#[bg=colour1]✗ #W (#{pane_dead_status})#[fg=colour1]#[bg=colour19]},#[fg=colour16]#[bg=colour19]#[fg=colour8]#[bg=colour16]● #W#[fg=colour16]#[bg=colour19]}"
+        set -g window-status-format ""
+        set -g status-justify left
+        set -g pane-border-style "fg=colour8"
+        set -g pane-active-border-style "fg=colour16"
+
+        set -g mode-keys vi
+        bind-key -n q detach-client
+        bind-key -n C-y copy-mode
+        bind-key -T copy-mode-vi v send-keys -X begin-selection
+        bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
+        bind-key -T copy-mode-vi Escape send-keys -X cancel
+        bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "${pkgs.wl-clipboard}/bin/wl-copy"
+        bind-key -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "${pkgs.wl-clipboard}/bin/wl-copy"
+      '';
+
       rebuild = pkgs.writeShellScript "mactoflake-rebuild" ''
         set -euo pipefail
 
         # wrapper sudo (setuid) instead of any store-path sudo; NixOS store paths can't be setuid
         export PATH="/run/wrappers/bin:/run/current-system/sw/bin:''${PATH:-}"
+        export NH_OS_FLAKE="${flakeDir}"
+        export NH_HOME_FLAKE="${flakeDir}"
+        export NH_FLAKE="${flakeDir}"
 
         action="''${1:-switch}"
-        log_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/mactoflake"
-        log="$log_dir/rebuild.log"
-        mkdir -p "$log_dir"
-
+        nh_action="$action"
+        if [ "$action" = "dry" ]; then
+          nh_action="dry-activate"
+        fi
+        export TMUX_TMPDIR="''${XDG_RUNTIME_DIR:-/tmp}"
+        tmux="${pkgs.tmux}/bin/tmux"
         notify() {
           ${pkgs.libnotify}/bin/notify-send "$@" || true
         }
 
         SECONDS=0
-        : > "$log"
-        notify -t 5000 "Rebuild started" "nh os $action"
+        notify -t 5000 "Rebuild started" "nh os $nh_action"
 
-        if ${pkgs.nh}/bin/nh os "$action" 2>&1 | tee "$log"; then
-          notify -t 10000 "Rebuild succeeded" "nh os $action finished in ''${SECONDS}s"
+        if ${pkgs.nh}/bin/nh os "$nh_action"; then
+          printf '\n--- nh os %s succeeded in %ss ---\n' "$nh_action" "$SECONDS"
+          notify -t 10000 "Rebuild succeeded" "nh os $nh_action finished in ''${SECONDS}s"
         else
           code=$?
-          notify -u critical -t 0 "Rebuild failed (exit $code)" "$(tail -n 20 "$log")"
+          printf '\n--- nh os %s failed (exit %s) after %ss ---\n' "$nh_action" "$code" "$SECONDS"
+          snippet=$("$tmux" -L nos capture-pane -t nos -p -S -20 2>/dev/null | sed '/^[[:space:]]*$/d' | tail -n 12 || true)
+          if [ -z "$snippet" ]; then
+            snippet="Run 'nos watch' or press SUPER+ALT+R to inspect output."
+          fi
+          notify -u critical -t 0 "Rebuild failed (exit $code)" "$snippet"
           exit "$code"
         fi
       '';
@@ -37,106 +80,111 @@
       nos = pkgs.writeShellScriptBin "nos" ''
         set -euo pipefail
 
-        log_dir="''${XDG_CACHE_HOME:-$HOME/.cache}/mactoflake"
-        log="$log_dir/rebuild.log"
-        mkdir -p "$log_dir"
+        export TMUX_TMPDIR="''${XDG_RUNTIME_DIR:-/tmp}"
+        tmux="${pkgs.tmux}/bin/tmux"
+        notify="${pkgs.libnotify}/bin/notify-send"
+        socket="nos"
+        session="nos"
 
         usage() {
           cat <<EOF
         Usage: nos [command|action]
 
         Commands:
-          (default), switch   run 'nh os switch' in the background and follow the
-                              output (Ctrl-C detaches, rebuild keeps running)
+          (default), switch   start 'nh os switch' and attach to the nos tmux session
           start [action]      start in the background, return immediately
-          watch [action]      follow a running or last rebuild
-          status              systemctl status of the rebuild units
-          boot|test|dry|build run 'nh os <action>' and follow
+          watch               attach to the running or last rebuild output
+          status              show whether the rebuild session is active or idle
+          boot|test|dry|build start 'nh os <action>' and attach
+                              ('dry' maps to 'nh os dry-activate')
 
-        The rebuild runs as a transient mactoflake-rebuild-<action>.service user
-        unit (systemd-run) and notifies on success/failure. Transient on purpose:
-        switch-to-configuration starts/restarts user units it finds in the
-        configuration, which deadlocks or kills an activation hosted in one.
-        Full log: $log or journalctl --user -u 'mactoflake-rebuild-*'
+        The rebuild runs in a dedicated tmux server (tmux -L $socket) inside a
+        transient systemd user scope so switch-to-configuration does not kill or
+        deadlock it. Press 'q' (outside copy-mode) or Ctrl-b d to detach; the
+        rebuild keeps running.
         EOF
         }
 
-        follow() {
-          local unit="$1" i state pid
-          pid=0
-          for ((i = 0; i < 300; i++)); do
-            pid=$(systemctl --user show -p MainPID --value "$unit" 2>/dev/null || echo 0)
-            if [ -n "$pid" ] && [ "$pid" != "0" ]; then
-              break
-            fi
-            state=$(systemctl --user is-active "$unit" 2>/dev/null || true)
-            if [ "$state" = "failed" ] || [ "$state" = "inactive" ]; then
-              break
-            fi
-            sleep 0.1
-          done
-          if [ -n "$pid" ] && [ "$pid" != "0" ]; then
-            exec tail -f -n +1 --pid="$pid" "$log"
-          fi
-          echo "--- rebuild not running, last output: ---" >&2
-          if [ -s "$log" ]; then
-            tail -n 30 "$log"
-          else
-            echo "rebuild produced no output, showing journal:" >&2
-            journalctl --user -u "$unit" -n 30 --no-pager || true
-          fi
+        validate_action() {
+          case "$1" in
+            switch | boot | test | dry | dry-activate | build)
+              ;;
+            *)
+              echo "invalid action: $1" >&2
+              usage
+              exit 1
+              ;;
+          esac
+        }
+
+        has_session() {
+          "$tmux" -L "$socket" has-session -t "$session" 2>/dev/null
         }
 
         start_rebuild() {
-          local action="$1" unit state
-          unit="mactoflake-rebuild-$action"
-          state=$(systemctl --user is-active "$unit.service" 2>/dev/null || true)
-          if [ "$state" = "activating" ] || [ "$state" = "active" ]; then
+          local action="$1"
+          if ! has_session; then
+            systemd-run --user --scope --quiet --collect \
+              "$tmux" -L "$socket" -f "${tmuxConf}" \
+              new-session -d -s "$session" -n "$action" \
+              "${rebuild}" "$action"
+            return 0
+          fi
+
+          # respawn-pane without -k fails atomically if the current rebuild is still running
+          if ! "$tmux" -L "$socket" respawn-pane -t "$session" "${rebuild}" "$action" 2>/dev/null; then
             return 1
           fi
-          systemctl --user reset-failed "$unit.service" 2>/dev/null || true
-          : > "$log"
-          systemd-run --user --collect --quiet --service-type=oneshot \
-            --unit="$unit" \
-            --setenv=NH_OS_FLAKE="${flakeDir}" \
-            --setenv=NH_HOME_FLAKE="${flakeDir}" \
-            --setenv=NH_FLAKE="${flakeDir}" \
-            "${rebuild}" "$action"
+          "$tmux" -L "$socket" rename-window -t "$session" "$action"
+          return 0
         }
 
-        launch() {
-          local action="$1"
-          if ! start_rebuild "$action"; then
-            echo "rebuild ($action) already running, attaching..." >&2
-          fi
-          follow "mactoflake-rebuild-$action.service"
+        attach() {
+          exec "$tmux" -L "$socket" attach-session -t "$session"
         }
 
-        action="''${1:-switch}"
-        case "$action" in
-          switch | boot | test | dry | build)
-            launch "$action"
+        cmd="''${1:-switch}"
+        case "$cmd" in
+          switch | boot | test | dry | dry-activate | build)
+            if ! start_rebuild "$cmd"; then
+              echo "rebuild already running, attaching..." >&2
+            fi
+            attach
             ;;
           start)
             action="''${2:-switch}"
+            validate_action "$action"
             if ! start_rebuild "$action"; then
-              echo "rebuild ($action) already running"
-              notify-send "Rebuild already running" "watch with: nos watch $action" || true
+              echo "rebuild already running"
+              "$notify" "Rebuild already running" "watch with: nos watch" || true
               exit 0
             fi
-            echo "rebuild ($action) started - follow with 'nos watch $action', notification when done"
+            echo "rebuild ($action) started - follow with 'nos watch', notification when done"
             ;;
           watch)
-            follow "mactoflake-rebuild-''${2:-switch}.service"
+            if has_session; then
+              attach
+            fi
+            echo "no rebuild session running (start one with 'nos' or 'nos start')"
             ;;
           status)
-            systemctl --user status "mactoflake-rebuild-*" --no-pager || true
+            if ! has_session; then
+              echo "no rebuild session running"
+              exit 0
+            fi
+            info=$("$tmux" -L "$socket" display-message -p -t "$session" '#{window_name}|#{pane_dead}|#{pane_dead_status}')
+            IFS='|' read -r name dead exit_code <<< "$info"
+            if [ "$dead" = "1" ]; then
+              echo "idle (last: $name, exit $exit_code)"
+            else
+              echo "running: $name"
+            fi
             ;;
           help | -h | --help)
             usage
             ;;
           *)
-            echo "unknown command: $1" >&2
+            echo "unknown command: $cmd" >&2
             usage
             exit 1
             ;;
@@ -163,7 +211,7 @@
             # @vicinae.title Rebuild NixOS
             # @vicinae.mode compact
             # @vicinae.icon 🔄
-            # @vicinae.description Start a background NixOS rebuild (nh os) as a systemd user unit; notifies on completion
+            # @vicinae.description Start a background NixOS rebuild (nh os) in the nos tmux session; notifies on completion
             # @vicinae.keywords ["nixos","nh","switch","deploy","rebuild"]
             # @vicinae.argument1 { "type": "text", "placeholder": "action: switch, boot, test, dry or build", "optional": true }
             exec nos start "''${1:-switch}"
@@ -177,7 +225,7 @@
             # @vicinae.title Rebuild Watch
             # @vicinae.mode fullOutput
             # @vicinae.icon 👀
-            # @vicinae.description Follow the running or last rebuild output (Ctrl-C detached rebuilds keep running)
+            # @vicinae.description Attach to the running or last rebuild output (press q to detach)
             # @vicinae.keywords ["nixos","nh","rebuild","log","follow","tail"]
             exec nos watch
           '';
@@ -190,7 +238,7 @@
             # @vicinae.title Rebuild Status
             # @vicinae.mode fullOutput
             # @vicinae.icon 🩺
-            # @vicinae.description systemctl status of the mactoflake rebuild units
+            # @vicinae.description Show whether the nos rebuild session is active or idle
             # @vicinae.keywords ["nixos","nh","rebuild","systemctl","status"]
             exec nos status
           '';
